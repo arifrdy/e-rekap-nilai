@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d6ebe8">
+<title>e-Rekap Nilai | SMKN 4 Seram Bagian Timur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=admin_panel_settings,arrow_forward,auto_awesome,calendar_month,campaign,check_circle,chevron_left,chevron_right,close,cloud_done,dashboard,delete,download,edit,edit_note,error,expand_more,groups,info,key,lock,logout,meeting_room,menu_book,notifications,person,person_add,picture_as_pdf,print,refresh,save,schedule,school,search,table_chart,task_alt,tune,unfold_more,visibility,visibility_off,warning&display=block" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c1f1d; --ink2:#173d3e; --muted:#56706f; --line:rgba(23,61,62,.10);
+  --primary:#1f6f73; --primary-d:#005659; --accent:#2b8a8c;
+  --cyan:#bff3f1; --cyan-t:#00504f; --lav:#e5dffa; --lav-t:#47445a; --pink:#ffd9d6; --pink-t:#93000a;
+  --ok:#3aa37d; --warn:#f0b74d; --danger:#ba1a1a; --gray:#b9c6c5;
+  --glass:rgba(255,255,255,.62); --glass-s:rgba(255,255,255,.78);
+  --shadow:0 8px 24px rgba(23,61,62,.08);
+  --side:260px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink2);font-size:14px;line-height:1.45;min-height:100vh;
+  background:radial-gradient(900px 600px at 100% 0%,#e3dcf7 0%,transparent 60%),radial-gradient(700px 500px at 0% 100%,#b9ecea 0%,transparent 60%),linear-gradient(135deg,#e6fbf8,#e1f3f3 50%,#e7e8f8);
+  background-attachment:fixed;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+.ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:20px;line-height:1;display:inline-block;width:1em;height:1em;overflow:hidden;white-space:nowrap;letter-spacing:normal;text-transform:none;vertical-align:middle;flex:none;-webkit-font-smoothing:antialiased}
+.ms.fill{font-variation-settings:'FILL' 1}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+h1,h2,h3{color:var(--ink);letter-spacing:-.01em}
+
+/* ---------- komponen dasar ---------- */
+.card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:var(--shadow);padding:24px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-h h2{font-size:18px;font-weight:600}
+.lnk{color:var(--primary);font-weight:600;font-size:12px;padding:4px 6px;border-radius:8px}
+.lnk:hover{background:rgba(31,111,115,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-weight:600;font-size:14px;transition:.15s;white-space:nowrap}
+.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.btn-p{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(31,111,115,.25)}
+.btn-p:hover{background:var(--accent)}
+.btn-p[disabled]{opacity:.55;pointer-events:none}
+.btn-g{background:rgba(255,255,255,.7);border:1px solid var(--line);color:var(--ink2)}
+.btn-g:hover{background:#fff}
+.btn-l{background:#ece9fb;border:1px solid #d9d3ee;color:var(--lav-t)}
+.btn-l:hover{background:#e3defa}
+.btn-w{background:#fff;color:var(--primary-d)}
+.btn-d{background:var(--pink);color:var(--pink-t)}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+label.fl{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.inp,.sel,.txt{width:100%;height:44px;padding:0 14px;background:rgba(255,255,255,.8);border:1px solid rgba(23,61,62,.14);border-radius:10px;transition:.15s}
+.txt{height:auto;padding:10px 12px;resize:vertical;line-height:1.45}
+.sel{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23173d3e' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.inp:focus,.sel:focus,.txt:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(43,138,140,.18)}
+.inp::placeholder,.txt::placeholder{color:#8aa0a0}
+.inp[readonly]{background:rgba(255,255,255,.5)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.ok{background:var(--cyan);color:var(--cyan-t)}
+.chip.bad{background:var(--pink);color:var(--pink-t)}
+.chip.none{background:#dce8e6;color:#3f4949}
+.chip.lav{background:var(--lav);color:var(--lav-t)}
+.chip.warn{background:#fdecc8;color:#6b4a00}
+.muted{color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:rgba(23,61,62,.10);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--primary);transition:width .5s}
+.bar.s>i{background:var(--gray)}.bar.r>i{background:var(--danger)}
+.sk{background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.85),rgba(255,255,255,.35));background-size:200% 100%;animation:sh 1.3s infinite;border-radius:12px}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.empty .ms{font-size:44px;color:var(--accent);opacity:.7;display:block;margin:0 auto 8px}
+.empty b{display:block;color:var(--ink2);margin-bottom:4px;font-size:15px}
+#topbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:99;transition:width .3s,opacity .3s;opacity:0}
+#toasts{position:fixed;top:16px;right:16px;z-index:90;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100vw - 32px))}
+.toast{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:14px;background:var(--primary-d);color:#fff;font-weight:600;font-size:13px;box-shadow:0 10px 30px rgba(0,50,50,.25);animation:ti .25s}
+.toast.err{background:#93000a}.toast.warn{background:#7a5600}
+@keyframes ti{from{opacity:0;transform:translateY(-8px)}}
+
+/* ---------- login ---------- */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lcard{width:100%;max-width:420px;padding:40px 40px 32px;border-radius:28px}
+.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#2b8a8c,#005659);display:grid;place-items:center;color:#fff;margin:0 auto 16px;box-shadow:0 8px 20px rgba(0,86,89,.3)}
+.logo .ms{font-size:32px}
+.lcard h1{text-align:center;font-size:26px;font-weight:700}
+.lcard .sub{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 28px}
+.iw{position:relative}
+.iw>.ms{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink2);font-size:20px}
+.iw .inp{padding-left:46px}
+.iw .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;color:var(--ink2);border-radius:10px}
+.errbox{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--pink);border:1px solid #f3b8b3;color:var(--pink-t);font-size:13px;margin-top:16px}
+
+/* ---------- shell ---------- */
+#app{display:flex;min-height:100vh}
+#side{position:fixed;inset:0 auto 0 0;width:var(--side);background:rgba(255,255,255,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid rgba(255,255,255,.7);padding:24px 16px;display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 24px}
+.brand .logo{width:42px;height:42px;border-radius:12px;margin:0;box-shadow:none}
+.brand .logo .ms{font-size:22px}
+.brand b{display:block;font-size:18px;color:var(--primary-d);letter-spacing:-.02em;line-height:1.1}
+.brand small{font-size:11px;color:var(--ink2);letter-spacing:.04em}
+.nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.nav .grp{font-size:11px;color:var(--muted);padding:16px 14px 4px;letter-spacing:.05em}
+.ni{display:flex;align-items:center;gap:14px;height:46px;padding:0 14px;border-radius:12px;color:var(--ink2);font-weight:500;width:100%;text-align:left;transition:.15s}
+.ni:hover{background:rgba(31,111,115,.08)}
+.ni.on{background:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(31,111,115,.28)}
+.ni .ms{font-size:22px}
+#main{margin-left:var(--side);flex:1;min-width:0;padding:20px 28px 40px}
+#top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+#top .hi{font-size:13px;color:var(--ink2)}
+#top h1{font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.tools{display:flex;align-items:center;gap:10px}
+.per{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.75);border-radius:99px;padding:4px 6px 4px 14px;box-shadow:var(--shadow)}
+.per select{border:0;background:transparent;font-weight:600;font-size:13px;padding:6px 4px;cursor:pointer;color:var(--ink2)}
+.per i{width:4px;height:4px;border-radius:50%;background:#9db;display:block}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);position:relative}
+.ib:hover{background:rgba(255,255,255,.7)}
+.ib .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;background:#e0302c;border-radius:50%;border:2px solid #e8f8f6}
+.me{display:flex;align-items:center;gap:10px;padding:2px 6px 2px 2px;border-radius:99px}
+.me:hover{background:rgba(255,255,255,.6)}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2b8a8c,#1f6f73);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:var(--shadow);flex:none}
+.me .t{text-align:left;line-height:1.2}
+.me .t b{display:block;font-size:13px;color:var(--ink)}
+.me .t small{font-size:11px;color:var(--muted)}
+.pop{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:rgba(255,255,255,.96);border-radius:16px;box-shadow:0 16px 40px rgba(0,50,50,.18);padding:8px;z-index:60;border:1px solid var(--line)}
+.pop button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;text-align:left;font-weight:500}
+.pop button:hover{background:rgba(31,111,115,.08)}
+.pop .hd{padding:8px 12px;font-size:12px;color:var(--muted);font-weight:600}
+.rel{position:relative}
+#bnav{display:none}
+
+/* ---------- dashboard ---------- */
+.dgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.dgrid>*{min-width:0}
+.c-per{grid-column:span 6}.c-prog{grid-column:span 6}.c-rom{grid-column:span 7}.c-side{grid-column:span 5;display:flex;flex-direction:column;gap:20px}
+.per-body{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.pills{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.pillw{background:rgba(255,255,255,.85);border-radius:14px;padding:12px 18px;font-weight:600;color:var(--ink)}
+.calc{width:52px;height:52px;border-radius:50%;background:#97eef0;display:grid;place-items:center;color:var(--primary-d)}
+.dl{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font-size:12px;background:rgba(31,111,115,.1);color:var(--ink2)}
+.dl.late{background:var(--pink);color:var(--pink-t)}
+.seg{display:flex;height:12px;border-radius:99px;overflow:hidden;background:rgba(23,61,62,.1);margin:6px 0 18px}
+.seg i{display:block;transition:width .6s}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.7);border-radius:14px;padding:14px 4px}
+.pstats>div{text-align:center;border-left:1px solid var(--line);padding:0 6px}
+.pstats>div:first-child{border:0}
+.pstats small{display:block;font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.pstats b{font-size:30px;font-weight:600;color:var(--ink);line-height:1.2}
+.big{font-size:14px;font-weight:700;color:var(--primary)}
+.rhead,.rrow{display:grid;grid-template-columns:28px minmax(110px,1.5fr) 70px 52px 62px minmax(90px,1.2fr) 44px;gap:10px;align-items:center}
+.rhead{font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.rrow{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rname{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);cursor:pointer;min-width:0}
+.rname span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;background:var(--cyan);color:var(--cyan-t)}
+.tb.xi{background:var(--lav);color:var(--lav-t)}.tb.xii{background:var(--pink);color:var(--pink-t)}
+.pc{display:flex;align-items:center;gap:8px;font-weight:600;font-size:12px}
+.pc .bar{flex:1;height:6px}
+.isi{height:26px;padding:0 14px;border-radius:99px;background:var(--primary);color:#fff;font-size:12px;font-weight:600}
+.isi:hover{background:var(--accent)}
+.isi.alt{background:rgba(31,111,115,.12);color:var(--primary-d)}
+.rdet{padding:6px 0 12px 38px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(120px,1.6fr) minmax(80px,1fr) 70px 54px;gap:10px;align-items:center;font-size:12px}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:var(--glass);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)}
+.sic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sic .ms{font-size:26px}
+.stat small{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);line-height:1.2;margin-bottom:2px}
+.stat b{font-size:28px;font-weight:600;color:var(--ink);line-height:1.1}
+.ban{background:var(--primary);border-radius:20px;color:#fff;padding:26px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex:1;min-height:200px;overflow:hidden;position:relative}
+.ban small{color:#a6eff3;font-size:11px;letter-spacing:.08em;font-weight:600}
+.ban h3{color:#fff;font-size:22px;font-weight:700;line-height:1.25;margin:6px 0 18px;max-width:300px}
+.ban svg{flex:none;width:150px;height:auto}
+
+/* ---------- input nilai / tabel siswa ---------- */
+.filt{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}
+.ed-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 24px 18px}
+.ed-h h2{font-size:24px;font-weight:600;line-height:1.2}
+.ed-h .acts{display:flex;gap:10px;flex-wrap:wrap}
+.sheet{padding:0;overflow:hidden}
+.shead,.srow{display:grid;gap:12px;align-items:center;padding:12px 24px}
+.shead{font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.4);font-weight:500}
+.srow{border-bottom:1px solid var(--line)}
+.srow:last-child{border:0}
+.srow:hover{background:rgba(255,255,255,.4)}
+.g-nilai{grid-template-columns:36px 150px minmax(170px,1.3fr) 96px 96px 80px 140px minmax(220px,1.6fr)}
+.g-wali{grid-template-columns:36px 150px minmax(170px,1.3fr) 84px 84px 84px minmax(260px,2fr)}
+.sc{text-align:center}
+.cl{display:none}
+.nin{width:100%;height:42px;text-align:center;font-weight:600;font-size:15px;background:#fff;border:1px solid rgba(23,61,62,.16);border-radius:10px}
+.nin:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(43,138,140,.18)}
+.nin.bad{border-color:var(--danger);background:#fff3f2}
+.nin:disabled,.dsc:disabled{background:rgba(255,255,255,.5)}
+.nilai-a{font-size:18px;font-weight:700;color:var(--primary-d);text-align:center}
+.nilai-a.low{color:var(--danger)}
+.dsc{width:100%;min-height:42px;padding:9px 12px;font-size:12px;background:#fff;border:1px solid rgba(23,61,62,.16);border-radius:10px;resize:vertical;line-height:1.4}
+.dsc:focus{outline:none;border-color:var(--accent)}
+.nm{font-weight:600;color:var(--ink)}
+.nis{font-size:12px;color:var(--ink2);word-break:break-all}
+.savebar{position:sticky;bottom:16px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:12px 16px 12px 20px;border-radius:18px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(23,61,62,.14);border:1px solid rgba(255,255,255,.8)}
+.savebar .st{display:flex;align-items:center;gap:10px;font-weight:500}
+.savebar .st i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.savebar.dirty .st i{background:var(--warn);box-shadow:0 0 0 4px rgba(240,183,77,.25)}
+.hint{font-size:12px;color:var(--muted)}
+
+/* ---------- leger ---------- */
+.tool{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tool .inp,.tool .sel{height:42px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.fc{height:34px;padding:0 16px;border-radius:99px;font-size:13px;font-weight:500;background:rgba(255,255,255,.6);color:var(--ink2)}
+.fc.on{background:var(--primary);color:#fff;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px}
+.two>*{min-width:0}
+.bars{display:flex;align-items:flex-end;gap:12px;height:210px;padding-top:6px;overflow-x:auto}
+.bcol{flex:1;min-width:46px;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.bcol .v{font-size:12px;font-weight:600;color:var(--primary-d)}
+.bcol .tr{flex:1;width:100%;max-width:56px;background:rgba(23,61,62,.08);border-radius:12px 12px 6px 6px;display:flex;align-items:flex-end;overflow:hidden}
+.bcol .tr i{display:block;width:100%;background:var(--primary);border-radius:12px 12px 6px 6px;transition:height .6s}
+.bcol .a{font-size:12px;font-weight:600;color:var(--ink)}
+.bcol .p{font-size:11px;color:var(--accent);font-weight:600}
+.donut{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
+.dn{position:relative;width:170px;height:170px;flex:none}
+.dn .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dn .c b{font-size:32px;color:var(--ink);line-height:1}
+.dn .c small{font-size:12px;color:var(--muted)}
+.lg{display:grid;gap:8px;flex:1;min-width:150px}
+.lg div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);padding:8px 12px;border-radius:10px;font-size:13px}
+.lg i{width:10px;height:10px;border-radius:50%;flex:none}
+.lg b{margin-left:auto;font-weight:600}
+.tw{overflow-x:auto}
+table.lt{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.lt th{background:rgba(215,236,233,.6);font-weight:600;color:var(--ink);padding:10px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.lt td{padding:12px 8px;text-align:center;border-bottom:1px solid var(--line)}
+.lt .l{text-align:left}
+.lt th.l{text-align:left}
+.lt .rt{font-weight:700;color:var(--primary-d)}
+.lt .low{color:var(--danger);font-weight:600}
+.lt .sortb{display:inline-flex;align-items:center;gap:2px}
+.lt .sortb .ms{font-size:16px;color:var(--muted)}
+.pg{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:16px 4px 0;flex-wrap:wrap}
+.pg .n{display:flex;gap:6px}
+.pg button{width:36px;height:36px;border-radius:50%;font-weight:600;background:rgba(255,255,255,.6)}
+.pg button.on{background:var(--primary);color:#fff}
+.pg button[disabled]{opacity:.4}
+
+/* ---------- rapor ---------- */
+.rsetting{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.paperwrap{margin-top:16px;display:flex;justify-content:center;overflow:hidden}
+.paperfit{transform-origin:top left}
+.paper{width:794px;background:#fff;padding:44px 48px;color:#1a2b2b;font-size:12px;line-height:1.5;box-shadow:0 10px 36px rgba(23,61,62,.14);border-radius:6px;box-sizing:border-box}
+.paper .kop{display:flex;gap:16px;align-items:center;padding-bottom:12px;border-bottom:2px solid #111;margin-bottom:16px}
+.paper .kop .lg2{width:56px;height:56px;border-radius:12px;background:#e3f4f2;display:grid;place-items:center;color:var(--primary);flex:none}
+.paper .kop .lg2 .ms{font-size:30px}
+.paper .kop div.t{flex:1;text-align:center}
+.paper .kop small{font-size:10px;letter-spacing:.04em;display:block}
+.paper .kop b{font-size:17px;display:block;text-transform:uppercase}
+.paper h4{font-size:13px;font-weight:700;margin:16px 0 6px}
+.paper .jd{text-align:center;margin-bottom:12px}
+.paper .jd b{font-size:15px;text-transform:uppercase;display:block}
+.paper .idb{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;background:#eef7f6;padding:10px 14px;border-radius:6px;margin-bottom:6px}
+.paper .idb div{display:flex}.paper .idb span:first-child{width:104px;color:#4a6262;flex:none}
+.paper table{width:100%;border-collapse:collapse}
+.paper .tp th{background:#e3f4f2;text-align:left;padding:7px 8px;border:1px solid #c9dcda;font-size:11px}
+.paper .tp td{padding:7px 8px;border:1px solid #c9dcda;vertical-align:top}
+.paper .tp td.c,.paper .tp th.c{text-align:center}
+.paper .ab{width:44%}.paper .ab td{padding:6px 10px;border:1px solid #c9dcda}.paper .ab td:last-child{text-align:right}
+.paper .box{border:1px solid #c9dcda;border-radius:6px;padding:10px 12px;min-height:44px}
+.paper .ttd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px;font-size:12px}
+.paper .ttd .sp{height:62px}
+.paper .ttd u{font-weight:700}
+.nv{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.nv .sp{flex:1}
+
+/* ---------- master ---------- */
+.tabs{display:inline-flex;gap:4px;padding:6px;background:var(--glass-s);border-radius:16px;box-shadow:var(--shadow);margin-bottom:20px;max-width:100%;overflow-x:auto}
+.tabs button{height:40px;padding:0 20px;border-radius:12px;font-weight:500;white-space:nowrap}
+.tabs button.on{background:var(--primary);color:#fff;font-weight:600}
+.mg{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;align-items:start}
+.fm{display:grid;gap:14px}
+.mt{width:100%;border-collapse:collapse;font-size:13px}
+.mt th{text-align:left;font-weight:500;color:var(--ink2);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mt td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mt .ac{text-align:right;white-space:nowrap}
+.mt .ac button{font-weight:600;padding:4px 8px;border-radius:8px}
+.mt .ac .e{color:var(--primary)}.mt .ac .d{color:var(--danger)}
+.mt .ac button:hover{background:rgba(31,111,115,.08)}
+.mt small{display:block;color:var(--muted);font-size:12px}
+.mmax{max-height:560px;overflow:auto}
+.rolep{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.r-Admin{background:#dbe9ff;color:#1b4fb3}.r-Kepsek{background:#efe3ff;color:#6b21a8}.r-Guru{background:#d8f6e4;color:#166534}
+
+/* ---------- modal ---------- */
+#modal{position:fixed;inset:0;background:rgba(12,31,29,.38);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:80;padding:16px}
+.mb{background:#f7fffd;border-radius:24px;padding:26px;width:100%;max-width:440px;box-shadow:0 24px 60px rgba(0,40,40,.3);max-height:90vh;overflow:auto}
+.mb h3{font-size:20px;margin-bottom:6px}
+.mb .mact{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.res{display:grid;gap:6px;max-height:320px;overflow:auto;margin-top:12px}
+.res button{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;text-align:left}
+.res button:hover{background:#e9f7f5}
+
+/* ---------- responsif ---------- */
+@media (max-width:1100px){
+  .c-per,.c-prog,.c-rom,.c-side{grid-column:span 12}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  #side{display:none}
+  #main{margin-left:0;padding:16px 16px 110px}
+  #top h1{font-size:24px}
+  .per{padding-left:12px}
+  .me .t{display:none}
+  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:4px;justify-content:space-around}
+  #bnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;font-size:11px;font-weight:500;color:var(--ink2)}
+  #bnav button.on{background:var(--primary);color:#fff;font-weight:600}
+  .card{padding:20px;border-radius:20px}
+  .filt{grid-template-columns:1fr}
+  .grid2,.rsetting{grid-template-columns:1fr}
+  .mg{grid-template-columns:1fr}
+  .stg{gap:12px}
+  .stat{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+  .stat b{font-size:26px}
+  .c-side{display:contents}
+  .stg{order:3}.c-rom{order:4}.ban{order:5}
+  .dgrid{display:flex;flex-direction:column;gap:16px}
+  .rhead{display:none}
+  .rrow{grid-template-columns:44px 1fr auto;grid-template-areas:"tb nm go" "tb pc go";gap:2px 12px;background:rgba(255,255,255,.7);border-radius:14px;padding:12px;margin-bottom:10px;border:0}
+  .rrow .tb{grid-area:tb;width:44px;height:44px;border-radius:12px;font-size:13px}
+  .rrow .rname{grid-area:nm}.rrow .pc{grid-area:pc}.rrow .goa{grid-area:go}
+  .rrow .hm{display:none}
+  .rrow .nm2{display:none}
+  .rdet{padding-left:6px}
+  .ban{min-height:0;flex-direction:column;align-items:stretch}
+  .ban svg{display:none}
+  .ban h3{max-width:none;font-size:18px}
+  .ban .btn{width:100%}
+  .pstats b{font-size:24px}
+  /* tabel siswa menjadi kartu */
+  .shead{display:none}
+  .srow{padding:16px 18px;gap:10px 12px;margin:12px 12px;border:1px solid rgba(255,255,255,.7);border-radius:18px;background:rgba(255,255,255,.7)}
+  .g-nilai{grid-template-columns:1fr 1fr 96px;grid-template-areas:"nm nm st" "nis nis nis" "slm sas ak" "ds ds ds"}
+  .g-nilai>.no{display:none}
+  .g-nilai .nm{grid-area:nm;font-size:16px}.g-nilai .nis{grid-area:nis}.g-nilai .cs{grid-area:st;justify-self:end}
+  .g-nilai .c-slm{grid-area:slm}.g-nilai .c-sas{grid-area:sas}.g-nilai .c-ak{grid-area:ak;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;align-self:end}
+  .g-nilai .c-ds{grid-area:ds}
+  .g-wali{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"nm nm nm" "nis nis nis" "s i a" "ct ct ct"}
+  .g-wali>.no{display:none}
+  .g-wali .nm{grid-area:nm;font-size:16px}.g-wali .nis{grid-area:nis}.g-wali .c-s{grid-area:s}.g-wali .c-i{grid-area:i}.g-wali .c-a{grid-area:a}.g-wali .c-ct{grid-area:ct}
+  .cl{display:block;font-size:12px;color:var(--ink2);margin-bottom:4px;text-align:left}
+  .c-ak .cl{text-align:center;margin-bottom:0}
+  .savebar{bottom:84px;margin:12px}
+  .ed-h{padding:20px}
+  .ed-h .acts{width:100%}.ed-h .acts .btn{flex:1 1 100%}.ed-h .acts [data-act=saveNilai]{display:none}
+  #toasts{left:16px;right:16px;max-width:none}
+  .paperwrap{margin-top:12px}
+  .lcard{padding:32px 24px 24px}
+}
+@media print{
+  body{background:#fff}
+  #app,#login,#toasts,#modal,#topbar{display:none!important}
+  #printArea{display:block!important}
+  @page{size:A4 landscape;margin:12mm}
+}
+#printArea{display:none;color:#000;font-size:11px}
+#printArea table{width:100%;border-collapse:collapse}
+#printArea th,#printArea td{border:1px solid #444;padding:4px 6px;text-align:center}
+#printArea .l{text-align:left}
+</style>
+</head>
+<body>
+<div id="topbar"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ================= LOGIN ================= -->
+<main id="login" hidden>
+  <form class="card lcard" id="lform" autocomplete="on">
+    <div class="logo"><span class="ms">school</span></div>
+    <h1>e-Rekap Nilai</h1>
+    <p class="sub">SMKN 4 Seram Bagian Timur · Kurikulum Merdeka</p>
+    <div style="margin-bottom:18px">
+      <label class="fl" for="lu">Username</label>
+      <div class="iw"><span class="ms">person</span><input class="inp" id="lu" name="username" placeholder="Masukkan NIP atau Username" autocomplete="username" required></div>
+    </div>
+    <div style="margin-bottom:22px">
+      <label class="fl" for="lp">Password</label>
+      <div class="iw"><span class="ms">lock</span><input class="inp" id="lp" name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+        <button type="button" class="eye" data-act="eye" aria-label="Tampilkan kata sandi"><span class="ms">visibility</span></button></div>
+    </div>
+    <button class="btn btn-p" style="width:100%;height:52px" id="lbtn" type="submit"><span>Masuk</span><span class="ms">arrow_forward</span></button>
+    <div class="errbox" id="lerr" hidden role="alert"><span class="ms">error</span><span id="lerrt"></span></div>
+  </form>
+</main>
+
+<!-- ================= APLIKASI ================= -->
+<div id="app" hidden>
+  <aside id="side">
+    <div class="brand"><div class="logo"><span class="ms">school</span></div><div><b>e-Rekap Nilai</b><small>SMKN 4 SBT</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <button class="ni" data-act="logout"><span class="ms">logout</span><span>Logout</span></button>
+  </aside>
+  <div id="main">
+    <header id="top">
+      <div><div class="hi" id="hi"></div><h1 id="ttl">Dashboard</h1></div>
+      <div class="tools">
+        <div class="per" id="per" title="Periode aktif">
+          <select id="selT" aria-label="Tahun ajaran"></select><i></i>
+          <select id="selS" aria-label="Semester"><option>Ganjil</option><option>Genap</option></select>
+        </div>
+        <button class="ib" data-act="search" aria-label="Cari siswa"><span class="ms">search</span></button>
+        <div class="rel"><button class="ib" data-act="bell" aria-label="Pengingat"><span class="ms">notifications</span><span class="dot" id="bdot" hidden></span></button><div class="pop" id="bpop" hidden></div></div>
+        <div class="rel"><button class="me" data-act="menu" aria-label="Menu akun"><span class="av" id="av">A</span><span class="t"><b id="mn">-</b><small id="mr">-</small></span></button><div class="pop" id="mpop" hidden>
+          <button data-act="pass"><span class="ms">key</span>Ubah kata sandi</button>
+          <button data-act="refresh"><span class="ms">refresh</span>Muat ulang data</button>
+          <button data-act="logout"><span class="ms">logout</span>Keluar</button></div></div>
+      </div>
+    </header>
+
+    <section id="v-dashboard" hidden></section>
+    <section id="v-input" hidden></section>
+    <section id="v-wali" hidden></section>
+    <section id="v-leger" hidden></section>
+    <section id="v-rapor" hidden></section>
+    <section id="v-master" hidden></section>
+  </div>
+  <nav id="bnav" aria-label="Navigasi utama"></nav>
+</div>
+<div id="modal" hidden></div>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+/* ====================== KONFIGURASI ====================== */
+// Satu-satunya nilai yang perlu diganti: URL Web App Google Apps Script (akhiran /exec)
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbx7AznRe0jCcYw5IkN1ihCWx7jTnlg18pGhUEzP_5DpXYNIPFQ5w4fXpiRUbTMkbWc9dQ/exec';
+
+/* ====================== UTIL ====================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ic = (n, c = '') => `<span class="ms ${c}" aria-hidden="true">${n}</span>`;
+const nf = v => (v === null || v === undefined || v === '' ? '-' : v);
+const norm = v => String(v == null ? '' : v).trim().toLowerCase();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const store = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} }, del: k => { try { sessionStorage.removeItem(k); } catch (e) {} } };
+const lstore = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const tglID = d => `${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+
+const S = {
+  token: null, user: null, rombel: [], mapel: [], siswa: [], users: [], settings: {},
+  tahun: '', semester: '', view: '', dash: null, dirty: false, dashAll: false,
+  nilai: null, wali: null, leger: null, rapor: null, master: { tab: 'siswa', edit: {} },
+  legerUI: { q: '', f: 'Semua', sort: null, page: 1 }
+};
+
+/* ====================== API ====================== */
+let _pending = 0;
+function bar(on) {
+  const b = $('#topbar');
+  _pending += on ? 1 : -1;
+  if (_pending > 0) { b.style.opacity = 1; b.style.width = '70%'; }
+  else { b.style.width = '100%'; setTimeout(() => { if (!_pending) { b.style.opacity = 0; b.style.width = '0'; } }, 250); }
+}
+async function api(action, data = {}) {
+  bar(true);
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), 60000);
+  try {
+    const res = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, token: S.token }, data)), signal: ctl.signal });
+    const j = await res.json();
+    if (j.status !== 'success') {
+      if (j.code === 'AUTH') { doLogout(j.message); }
+      const e = new Error(j.message || 'Permintaan gagal.'); e.handled = j.code === 'AUTH'; throw e;
+    }
+    return j.data || {};
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('Server terlalu lama merespons. Coba lagi.');
+    if (e instanceof TypeError) throw new Error('Tidak dapat terhubung ke server. Periksa koneksi internet Anda.');
+    throw e;
+  } finally { clearTimeout(to); bar(false); }
+}
+function toast(msg, type = '') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type; t.setAttribute('role', type === 'err' ? 'alert' : 'status');
+  t.innerHTML = ic(type === 'err' ? 'error' : type === 'warn' ? 'warning' : 'check_circle') + `<span>${esc(msg)}</span>`;
+  $('#toasts').appendChild(t);
+  setTimeout(() => { t.style.opacity = 0; t.style.transition = '.3s'; setTimeout(() => t.remove(), 300); }, type === 'err' ? 6000 : 3500);
+}
+async function safe(fn) { try { return await fn(); } catch (e) { if (!e.handled) toast(e.message, 'err'); return null; } }
+function busy(btn, on, label) {
+  if (!btn) return;
+  if (on) { btn._h = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span><span>${esc(label || 'Memproses…')}</span>`; }
+  else { btn.disabled = false; if (btn._h) btn.innerHTML = btn._h; }
+}
+function loadScript(src) {
+  S._ls = S._ls || {};
+  if (S._ls[src]) return S._ls[src];
+  return (S._ls[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete S._ls[src]; rej(new Error('Gagal memuat pustaka. Periksa koneksi internet.')); }; document.head.appendChild(s); }));
+}
+
+/* ====================== MODAL ====================== */
+function openModal(html) { const m = $('#modal'); m.innerHTML = `<div class="mb" role="dialog" aria-modal="true">${html}</div>`; m.hidden = false; const f = $('input,select,button.btn-p', m); if (f) f.focus(); }
+function closeModal() { $('#modal').hidden = true; $('#modal').innerHTML = ''; }
+function confirmBox(title, text, okLabel = 'Ya, lanjutkan', danger = false) {
+  return new Promise(res => {
+    openModal(`<h3>${esc(title)}</h3><p class="muted">${esc(text)}</p><div class="mact"><button class="btn btn-g" data-m="0">Batal</button><button class="btn ${danger ? 'btn-d' : 'btn-p'}" data-m="1">${esc(okLabel)}</button></div>`);
+    $('#modal').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { closeModal(); $('#modal').onclick = null; res(b.dataset.m === '1'); } else if (e.target.id === 'modal') { closeModal(); $('#modal').onclick = null; res(false); } };
+  });
+}
+
+/* ====================== PERIODE ====================== */
+function periodeDefault() {
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1;
+  if (m >= 7) return { tahun: `${y}/${y + 1}`, semester: 'Ganjil' };
+  if (m === 1) return { tahun: `${y - 1}/${y}`, semester: 'Ganjil' };
+  return { tahun: `${y - 1}/${y}`, semester: 'Genap' };
+}
+function initPeriode() {
+  const def = periodeDefault();
+  const y0 = Number(def.tahun.slice(0, 4));
+  const opts = []; for (let y = y0 - 2; y <= y0 + 1; y++) opts.push(`${y}/${y + 1}`);
+  $('#selT').innerHTML = opts.map(o => `<option value="${o}">TA ${o}</option>`).join('');
+  const sv = lstore.get('erekap_periode');
+  let p = def; try { if (sv) { const j = JSON.parse(sv); if (opts.includes(j.tahun)) p = j; } } catch (e) {}
+  S.tahun = p.tahun; S.semester = p.semester;
+  $('#selT').value = S.tahun; $('#selS').value = S.semester;
+}
+async function onPeriode() {
+  if (!(await guard())) { $('#selT').value = S.tahun; $('#selS').value = S.semester; return; }
+  S.tahun = $('#selT').value; S.semester = $('#selS').value;
+  lstore.set('erekap_periode', JSON.stringify({ tahun: S.tahun, semester: S.semester }));
+  S.dash = null; S.nilai = null; S.wali = null; S.leger = null; S.rapor = null;
+  setHeader(); show(S.view, true);
+}
+
+/* ====================== NAVIGASI ====================== */
+function menus() {
+  const u = S.user, r = u.Role, m = [{ id: 'dashboard', t: 'Dashboard', i: 'dashboard' }];
+  if (r === 'Admin' || r === 'Guru') m.push({ id: 'input', t: 'Input Nilai', i: 'edit_note' });
+  if (r === 'Admin' || (r === 'Guru' && u.Wali_Rombel)) m.push({ id: 'wali', t: 'Wali Kelas', i: 'school' });
+  m.push({ id: 'leger', t: 'Leger', i: 'table_chart' }, { id: 'rapor', t: 'Rapor PDF', i: 'picture_as_pdf' });
+  if (r === 'Admin') m.push({ id: 'master', t: 'Master Data', i: 'admin_panel_settings', grp: 'Administrator' });
+  return m;
+}
+const TITLES = { dashboard: 'Dashboard', input: 'Input Nilai', wali: 'Wali Kelas', leger: 'Leger & Laporan', rapor: 'Rapor PDF', master: 'Master Data' };
+function drawNav() {
+  const m = menus();
+  $('#nav').innerHTML = m.map(x => (x.grp ? `<div class="grp">${x.grp}</div>` : '') + `<button class="ni ${S.view === x.id ? 'on' : ''}" data-act="go" data-v="${x.id}">${ic(x.i)}<span>${x.t}</span></button>`).join('');
+  const short = { dashboard: 'Dashboard', input: 'Input', wali: 'Wali Kelas', leger: 'Leger', rapor: 'Rapor', master: 'Master' };
+  $('#bnav').innerHTML = m.map(x => `<button class="${S.view === x.id ? 'on' : ''}" data-act="go" data-v="${x.id}">${ic(x.i)}<span>${short[x.id]}</span></button>`).join('');
+}
+async function guard() {
+  if (!S.dirty) return true;
+  const ok = await confirmBox('Perubahan belum disimpan', 'Jika Anda melanjutkan, perubahan yang belum disimpan akan hilang.', 'Tinggalkan', true);
+  if (ok) S.dirty = false;
+  return ok;
+}
+async function go(v, force) {
+  if (v !== S.view && !(await guard())) return;
+  if (!menus().some(m => m.id === v)) v = 'dashboard';
+  show(v, force);
+}
+function setHeader() {
+  const dash = S.view === 'dashboard';
+  const nama = (S.user.Nama_Lengkap || '').split(/\s+/).filter(w => !/\.$|^h\.?$/i.test(w) && w !== 'Drs')[0] || S.user.Nama_Lengkap;
+  $('#hi').textContent = dash ? `Selamat datang kembali, ${nama}` : `TA ${S.tahun} · Semester ${S.semester}`;
+  $('#ttl').textContent = TITLES[S.view] || '';
+  document.title = `${TITLES[S.view] || ''} · e-Rekap Nilai SMKN 4 SBT`;
+}
+function show(v, force) {
+  S.view = v;
+  $$('#main > section').forEach(s => s.hidden = s.id !== 'v-' + v);
+  drawNav(); setHeader(); closePops();
+  window.scrollTo(0, 0);
+  ({ dashboard: viewDash, input: viewInput, wali: viewWali, leger: viewLeger, rapor: viewRapor, master: viewMaster })[v](force);
+}
+function closePops() { $('#bpop').hidden = true; $('#mpop').hidden = true; }
+
+/* ====================== LOGIN / LOGOUT ====================== */
+async function doLogin(e) {
+  e.preventDefault();
+  const btn = $('#lbtn'); $('#lerr').hidden = true;
+  busy(btn, true, 'Memeriksa…');
+  try {
+    const r = await api('login', { username: $('#lu').value.trim(), password: $('#lp').value });
+    S.token = r.token; S.user = r.user;
+    store.set('erekap_t', r.token); store.set('erekap_u', JSON.stringify(r.user));
+    $('#lp').value = '';
+    await startApp();
+  } catch (err) { $('#lerrt').textContent = err.message; $('#lerr').hidden = false; }
+  finally { busy(btn, false); }
+}
+function doLogout(msg) {
+  store.del('erekap_t'); store.del('erekap_u');
+  S.token = null; S.user = null; S.dirty = false; S.dash = null; S.nilai = null; S.wali = null; S.leger = null; S.rapor = null;
+  $('#app').hidden = true; $('#login').hidden = false; closeModal();
+  if (msg) { $('#lerrt').textContent = msg; $('#lerr').hidden = false; }
+}
+async function startApp() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  initPeriode();
+  const u = S.user;
+  $('#av').textContent = (u.Nama_Lengkap || '?').split(/\s+/).filter(w => /^[A-Za-z]/.test(w) && !/\.$/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'U';
+  $('#mn').textContent = u.Nama_Lengkap;
+  $('#mr').textContent = u.Role === 'Kepsek' ? 'Kepala Sekolah' : u.Role === 'Admin' ? 'Administrator' : (u.Wali_Rombel ? `Wali Kelas ${u.Wali_Rombel}` : 'Guru Mapel');
+  S.view = 'dashboard'; drawNav(); setHeader();
+  $$('#main > section').forEach(s => s.hidden = s.id !== 'v-dashboard');
+  $('#v-dashboard').innerHTML = dashSkeleton();
+  const ok = await safe(loadInit);
+  if (ok === null && !S.token) return;
+  show('dashboard');
+}
+async function loadInit() {
+  const d = await api('getInitialData');
+  S.user = d.user; S.rombel = d.rombel; S.mapel = d.mapel; S.siswa = d.siswa; S.users = d.users || []; S.settings = d.settings || {};
+  store.set('erekap_u', JSON.stringify(d.user));
+  return true;
+}
+
+/* ====================== DASHBOARD ====================== */
+const dashSkeleton = () => `<div class="dgrid"><div class="c-per sk" style="height:230px"></div><div class="c-prog sk" style="height:230px"></div><div class="c-rom sk" style="height:380px"></div><div class="c-side"><div class="sk" style="height:150px"></div><div class="sk" style="height:200px"></div></div></div>`;
+async function viewDash(force) {
+  if (!S.dash || force) {
+    $('#v-dashboard').innerHTML = dashSkeleton();
+    const d = await safe(() => api('getDashboardSummary', { tahun: S.tahun, semester: S.semester }));
+    if (!d) { $('#v-dashboard').innerHTML = `<div class="card empty">${ic('warning')}<b>Data belum dapat dimuat</b><button class="btn btn-p sm" data-act="refresh" style="margin-top:12px">Coba lagi</button></div>`; return; }
+    S.dash = d; if (d.batasInput !== undefined) S.settings.BATAS_INPUT = d.batasInput;
+  }
+  drawDash();
+}
+function tingkatCls(nama, fase) {
+  const m = String(nama).trim().match(/^(XII|XI|X)\b/i); const t = (m ? m[1] : (/XII/.test(fase) ? 'XII' : /XI/.test(fase) ? 'XI' : 'X')).toUpperCase();
+  return { t, c: t === 'XII' ? 'xii' : t === 'XI' ? 'xi' : '' };
+}
+function batasInfo() {
+  const b = S.settings.BATAS_INPUT; if (!b) return null;
+  const d = new Date(b + 'T23:59:59'); if (isNaN(d)) return null;
+  const sisa = Math.ceil((d - new Date()) / 864e5);
+  return { text: tglID(d), late: sisa < 0, sisa };
+}
+function drawDash() {
+  const d = S.dash, r = d.ringkasan, st = d.stats, bi = batasInfo(), admin = S.user.Role === 'Admin';
+  const pl = r.total ? r.lengkap / r.total * 100 : 0, ps = r.total ? r.sebagian / r.total * 100 : 0, pb = r.total ? r.belum / r.total * 100 : 0;
+  const items = S.dashAll ? d.items : d.items.slice(0, 6);
+  const kurang = d.items.reduce((a, x) => a + x.mapel.filter(m => m.level !== 'lengkap').length, 0);
+  $('#bdot').hidden = kurang === 0;
+  const rows = items.map((x, i) => {
+    const tc = tingkatCls(x.rombel, x.fase), open = S.dashOpen === x.rombel;
+    const sisa = x.mapel.find(m => m.level !== 'lengkap');
+    const can = S.user.Role !== 'Kepsek';
+    const bcls = x.percent >= 100 ? '' : x.percent >= 50 ? 's' : 'r';
+    return `<div class="rrow"><span class="hm muted">${i + 1}</span>
+      <div class="rname" data-act="open" data-r="${esc(x.rombel)}" title="Lihat rincian mata pelajaran"><span class="tb ${tc.c}">${tc.t}</span><span>${esc(x.rombel)}</span></div>
+      <span class="hm nm2 muted">${esc(String(x.fase).replace(/\s*\(.*$/, ''))}</span><span class="hm">${x.siswa}</span><span class="hm">${x.lengkap}/${x.totalMapel}</span>
+      <div class="pc"><div class="bar ${bcls}"><i style="width:${x.percent}%"></i></div><span style="color:${x.percent < 50 ? 'var(--danger)' : 'inherit'}">${x.percent}%</span></div>
+      <div class="goa">${can ? `<button class="isi ${x.percent >= 100 ? 'alt' : ''}" data-act="isi" data-r="${esc(x.rombel)}" data-m="${esc(sisa ? sisa.nama : (x.mapel[0] || {}).nama || '')}">${x.percent >= 100 ? 'Lihat' : 'Isi'}</button>` : ''}</div></div>
+      ${open ? `<div class="rdet">${x.mapel.map(m => `<div class="mrow"><span style="font-weight:600;color:var(--ink)">${esc(m.nama)}</span><div class="bar ${m.level === 'lengkap' ? '' : m.level === 'sebagian' ? 's' : 'r'}"><i style="width:${m.percent}%"></i></div><span class="muted">${m.terisi}/${m.total} siswa</span>${can ? `<button class="isi alt" data-act="isi" data-r="${esc(x.rombel)}" data-m="${esc(m.nama)}">${m.level === 'lengkap' ? 'Lihat' : 'Isi'}</button>` : '<span></span>'}</div>`).join('') || '<span class="muted">Belum ada mata pelajaran untuk fase ini.</span>'}</div>` : ''}`;
+  }).join('');
+  const stat = (cls, bg, c, icn, lbl, v) => `<div class="stat"><div class="sic" style="background:${bg};color:${c}">${ic(icn)}</div><div><small>${lbl}</small><b>${v}</b></div></div>`;
+  $('#v-dashboard').innerHTML = `<div class="dgrid">
+  <div class="card c-per"><div class="card-h"><h2>Periode Aktif</h2>${admin ? `<button class="lnk" data-act="batas">Atur batas input</button>` : ''}</div>
+    <div class="per-body"><div class="pills"><span class="pillw">TA ${esc(S.tahun)}</span><span class="calc">${ic('calendar_month')}</span><span class="pillw">Semester ${esc(S.semester)}</span></div>
+    <span class="dl ${bi && bi.late ? 'late' : ''}">${ic('schedule', '')}${bi ? (bi.late ? `Batas input lewat: ${bi.text}` : `Batas input: ${bi.text}${bi.sisa <= 7 ? ` (${bi.sisa} hari lagi)` : ''}`) : 'Batas input belum diatur'}</span></div></div>
+  <div class="card c-prog"><div class="card-h"><h2>Progres Pengisian</h2><span class="big">${String(r.percent).replace('.', ',')}%</span></div>
+    <div class="seg" role="img" aria-label="Lengkap ${r.lengkap}, sebagian ${r.sebagian}, belum ${r.belum}"><i style="width:${pl}%;background:var(--primary)"></i><i style="width:${ps}%;background:var(--gray)"></i><i style="width:${pb}%;background:var(--danger)"></i></div>
+    <div class="pstats"><div><small>Total mapel</small><b>${r.total}</b></div><div><small>Lengkap</small><b style="color:var(--primary)">${r.lengkap}</b></div><div><small>Sebagian</small><b>${r.sebagian}</b></div><div><small>Belum</small><b style="color:var(--danger)">${r.belum}</b></div></div></div>
+  <div class="card c-rom"><div class="card-h"><h2>Progres per Rombel</h2>${d.items.length > 6 ? `<button class="lnk" data-act="all">${S.dashAll ? 'Ringkas' : 'Lihat semua'}</button>` : ''}</div>
+    <div class="rhead"><span>#</span><span>Rombel</span><span>Fase</span><span>Siswa</span><span>Lengkap</span><span>%</span><span></span></div>
+    ${rows || `<div class="empty">${ic('school')}<b>Belum ada rombel</b>Admin dapat menambahkannya di Master Data.</div>`}</div>
+  <div class="c-side"><div class="stg">
+    ${stat('', '#e5dffa', '#47445a', 'groups', 'Total peserta didik', st.siswa.toLocaleString('id-ID'))}
+    ${stat('', '#ffd9d6', '#93000a', 'meeting_room', 'Total rombel', st.rombel)}
+    ${stat('', '#bff3f1', '#00504f', 'menu_book', 'Mata pelajaran', st.mapel)}
+    ${stat('', '#97eef0', '#006e70', 'task_alt', 'Entri nilai tersimpan', st.nilai.toLocaleString('id-ID'))}</div>
+    <div class="ban"><div><small>${kurang ? 'JANGAN LUPA' : 'KERJA BAGUS'}</small><h3>${kurang ? `Lengkapi nilai mapel yang belum terisi (${kurang})` : 'Semua nilai pada periode ini sudah lengkap'}</h3>
+      <button class="btn btn-w" data-act="go" data-v="${kurang && S.user.Role !== 'Kepsek' ? 'input' : 'leger'}">${ic(kurang && S.user.Role !== 'Kepsek' ? 'edit_note' : 'table_chart')}${kurang && S.user.Role !== 'Kepsek' ? 'Mulai Input Nilai' : 'Lihat Leger'}</button></div>
+      <svg viewBox="0 0 160 140" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff3f1"/><stop offset="1" stop-color="#5fb7ba"/></linearGradient></defs>
+      <ellipse cx="80" cy="124" rx="62" ry="10" fill="#0c4a4d" opacity=".5"/><rect x="26" y="88" width="108" height="26" rx="6" fill="#f4e7c6"/><rect x="26" y="88" width="108" height="8" rx="4" fill="#e0c98e"/>
+      <rect x="34" y="62" width="96" height="26" rx="6" fill="#a6eff3"/><rect x="34" y="62" width="96" height="8" rx="4" fill="#7dd5d6"/><rect x="42" y="38" width="84" height="24" rx="6" fill="#e5dffa"/><rect x="42" y="38" width="84" height="8" rx="4" fill="#c9c3de"/>
+      <path d="M84 6 142 26 84 46 26 26Z" fill="url(#g1)"/><path d="M52 34v16c0 8 16 14 32 14s32-6 32-14V34L84 46Z" fill="#2b8a8c"/><path d="M138 28v22" stroke="#f0b74d" stroke-width="3" stroke-linecap="round"/><circle cx="138" cy="54" r="5" fill="#f0b74d"/></svg></div></div></div>`;
+}
+
+/* ====================== INPUT NILAI ====================== */
+function rombelOpt(sel, tail = true) { return `<option value="">-- Pilih Rombel --</option>` + S.rombel.map(r => `<option value="${esc(r.Nama_Rombel)}" ${r.Nama_Rombel === sel ? 'selected' : ''}>${esc(r.Nama_Rombel)}${tail && r.Fase_Tingkat ? ' (' + esc(String(r.Fase_Tingkat).replace(/\s*\(.*$/, '')) + ')' : ''}</option>`).join(''); }
+function mapelFor(rombel) {
+  const r = S.rombel.find(x => norm(x.Nama_Rombel) === norm(rombel)); if (!r) return S.mapel;
+  const kat = f => { f = norm(f); if (!f || f.includes('semua')) return 'semua'; if (f.includes('fase e')) return 'e'; const xi = /\bxi\b/.test(f), xii = /\bxii\b/.test(f); if (xi && xii) return 'fsemua'; if (xi) return 'xi'; if (xii) return 'xii'; return 'fsemua'; };
+  const rk = kat(r.Fase_Tingkat);
+  return S.mapel.filter(m => { const mk = kat(m.Fase_Tingkat); if (mk === 'semua' || rk === 'semua') return true; if (mk === 'e') return rk === 'e'; if (mk === 'fsemua') return rk !== 'e'; return mk === rk || rk === 'fsemua'; });
+}
+function allowedMapel(list) { const u = S.user; if (u.Role !== 'Guru' || !u.Mapel_Diampu.length) return list; return list.filter(m => u.Mapel_Diampu.some(x => norm(x) === norm(m.Nama_Mapel))); }
+function viewInput(force) {
+  const n = S.nilai || {}, rb = n.rombel || '';
+  $('#v-input').innerHTML = `<div class="card filt"><div><label class="fl" for="fR">Rombel</label><select class="sel" id="fR" data-chg="inR">${rombelOpt(rb)}</select></div>
+    <div><label class="fl" for="fM">Mata Pelajaran ${rb ? `<span class="chip ok" style="height:20px;font-size:11px;margin-left:6px">Tersaring: ${esc(((S.rombel.find(r => r.Nama_Rombel === rb) || {}).Fase_Tingkat || '').replace(/\s*\(.*$/, ''))}</span>` : ''}</label><select class="sel" id="fM">${mapelOpt(rb, n.mapel)}</select></div>
+    <button class="btn btn-p" data-act="loadNilai">${ic('groups')}Tampilkan Daftar Siswa</button></div>
+    <div id="nilaiBox" style="margin-top:20px"></div>`;
+  if (n.rows) drawNilai(); else $('#nilaiBox').innerHTML = `<div class="card empty">${ic('edit_note')}<b>Pilih rombel dan mata pelajaran</b>Daftar siswa akan tampil di sini.</div>`;
+}
+function mapelOpt(rb, sel) { const l = allowedMapel(rb ? mapelFor(rb) : S.mapel); return `<option value="">-- Pilih Mata Pelajaran (${l.length}) --</option>` + l.map(m => `<option value="${esc(m.Nama_Mapel)}" ${m.Nama_Mapel === sel ? 'selected' : ''}>${esc(m.Nama_Mapel)} (KKTP ${m.KKTP})</option>`).join(''); }
+async function loadNilai(rombel, mapel) {
+  rombel = rombel || $('#fR').value; mapel = mapel || $('#fM').value;
+  if (!rombel || !mapel) { toast('Pilih rombel dan mata pelajaran terlebih dahulu.', 'warn'); return; }
+  if (!(await guard())) return;
+  $('#nilaiBox').innerHTML = `<div class="card sheet">${[1, 2, 3, 4].map(() => '<div class="sk" style="height:56px;margin:12px 24px"></div>').join('')}</div>`;
+  const d = await safe(() => api('getNilaiByFilter', { tahun: S.tahun, semester: S.semester, rombel, mapel }));
+  if (!d) { $('#nilaiBox').innerHTML = ''; return; }
+  S.nilai = { rombel, mapel, kktp: d.kktp, boleh: d.boleh !== false && S.user.Role !== 'Kepsek', rows: d.data.map(r => Object.assign({}, r, { _d: false })) };
+  S.dirty = false; viewInput();
+}
+const kategori = (a, k) => a === '' ? 'none' : a >= k ? 'ok' : 'bad';
+const kLabel = { none: 'Belum Dinilai', ok: 'Tuntas', bad: 'Perlu Bimbingan' };
+function hitungAkhir(slm, sas) { const a = String(slm).trim(), b = String(sas).trim(); if (a === '' && b === '') return ''; return Math.round(((Number(a) || 0) + (Number(b) || 0)) / 2); }
+function drawNilai() {
+  const n = S.nilai, dis = n.boleh ? '' : 'disabled';
+  $('#nilaiBox').innerHTML = `<div class="card sheet"><div class="ed-h"><div><h2>Input Nilai: ${esc(n.mapel)} — ${esc(n.rombel)}</h2><p class="muted" style="margin-top:4px"><span class="chip ok" style="height:22px">${ic('task_alt')} KKTP ${n.kktp}</span> <span style="margin-left:6px">${n.rows.length} siswa</span></p></div>
+    <div class="acts">${n.boleh ? `<button class="btn btn-l sm" data-act="autoDesc" title="Mengisi deskripsi yang masih kosong">${ic('auto_awesome')}Isi Deskripsi Otomatis</button><button class="btn btn-p sm" data-act="saveNilai" id="sv1">${ic('save')}Simpan Nilai</button>` : '<span class="chip warn">Hanya lihat (tidak mengampu mapel ini)</span>'}</div></div>
+    <div class="shead g-nilai"><span class="sc">No</span><span>NIS/NISN</span><span>Nama</span><span class="sc">SLM</span><span class="sc">SAS</span><span class="sc">Nilai Akhir</span><span class="sc">Ketercapaian</span><span>Deskripsi</span></div>
+    ${n.rows.length ? n.rows.map((r, i) => { const a = r.Nilai_Akhir, k = kategori(a, n.kktp); return `<div class="srow g-nilai"><span class="sc muted no">${i + 1}</span><span class="nis">${esc(r.NIS_NISN)}</span><span class="nm">${esc(r.Nama_Siswa)}</span>
+      <div class="c-slm"><span class="cl">SLM</span><input class="nin" ${dis} type="number" inputmode="numeric" min="0" max="100" step="1" value="${esc(r.Nilai_SLM)}" data-in="slm" data-i="${i}" placeholder="—" aria-label="SLM ${esc(r.Nama_Siswa)}"></div>
+      <div class="c-sas"><span class="cl">SAS</span><input class="nin" ${dis} type="number" inputmode="numeric" min="0" max="100" step="1" value="${esc(r.Nilai_SAS)}" data-in="sas" data-i="${i}" placeholder="—" aria-label="SAS ${esc(r.Nama_Siswa)}"></div>
+      <div class="c-ak"><span class="cl">Nilai Akhir</span><div class="nilai-a ${k === 'bad' ? 'low' : ''}" id="ak${i}">${a === '' ? '—' : a}</div></div>
+      <div class="sc cs" id="ks${i}"><span class="chip ${k}">${kLabel[k]}</span></div>
+      <div class="c-ds"><span class="cl">Deskripsi Capaian</span><textarea class="dsc" ${dis} rows="2" data-in="desc" data-i="${i}" placeholder="Deskripsi capaian kompetensi…" aria-label="Deskripsi ${esc(r.Nama_Siswa)}">${esc(r.Deskripsi_Capaian)}</textarea></div></div>`; }).join('')
+      : `<div class="empty">${ic('groups')}<b>Belum ada siswa di rombel ini</b>Hubungi Admin untuk menambahkan siswa.</div>`}</div>
+    ${n.boleh ? `<div class="savebar" id="sbar"><div class="st"><i></i><span id="sbt">Semua perubahan tersimpan</span></div><button class="btn btn-p sm" data-act="saveNilai" id="sv2" disabled>Tersimpan ${ic('check_circle')}</button></div>` : ''}`;
+  barNilai();
+}
+function barNilai() {
+  const n = S.nilai; if (!n) return; const c = n.rows.filter(r => r._d).length; S.dirty = c > 0;
+  const sb = $('#sbar'); if (!sb) return;
+  sb.classList.toggle('dirty', c > 0); $('#sbt').textContent = c ? `${c} baris belum disimpan` : 'Semua perubahan tersimpan';
+  const b = $('#sv2'); b.disabled = !c; b.innerHTML = c ? `${ic('save')}Simpan Nilai` : `Tersimpan ${ic('check_circle')}`;
+}
+function onNilaiInput(el) {
+  const i = +el.dataset.i, r = S.nilai.rows[i], f = el.dataset.in;
+  if (f === 'desc') { r.Deskripsi_Capaian = el.value; r._d = true; barNilai(); return; }
+  let v = el.value.trim(), bad = false;
+  if (v !== '') { const x = Number(v); if (isNaN(x) || x < 0 || x > 100) bad = true; }
+  el.classList.toggle('bad', bad);
+  if (f === 'slm') r.Nilai_SLM = v; else r.Nilai_SAS = v;
+  const clamp = x => x === '' ? '' : Math.min(100, Math.max(0, Number(x) || 0));
+  r.Nilai_Akhir = hitungAkhir(clamp(r.Nilai_SLM), clamp(r.Nilai_SAS)); r._d = true;
+  const k = kategori(r.Nilai_Akhir, S.nilai.kktp);
+  $('#ak' + i).textContent = r.Nilai_Akhir === '' ? '—' : r.Nilai_Akhir; $('#ak' + i).classList.toggle('low', k === 'bad');
+  $('#ks' + i).innerHTML = `<span class="chip ${k}">${kLabel[k]}</span>`;
+  barNilai();
+}
+function autoDesc() {
+  const n = S.nilai; let c = 0;
+  n.rows.forEach((r, i) => {
+    if (r.Nilai_Akhir === '' || String(r.Deskripsi_Capaian).trim()) return;
+    const a = r.Nilai_Akhir, p = a >= 90 ? 'sangat baik' : a >= n.kktp ? 'baik' : 'perlu bimbingan lebih lanjut';
+    r.Deskripsi_Capaian = `Menunjukkan penguasaan yang ${p} dalam memahami materi dan capaian pembelajaran mata pelajaran ${n.mapel} pada semester ini.`;
+    r._d = true; const t = $(`textarea[data-i="${i}"]`); if (t) t.value = r.Deskripsi_Capaian; c++;
+  });
+  barNilai(); toast(c ? `${c} deskripsi diisi otomatis. Anda masih bisa mengubahnya.` : 'Tidak ada deskripsi kosong yang bisa diisi.', c ? '' : 'warn');
+}
+async function saveNilai(btn) {
+  const n = S.nilai; const rows = n.rows.filter(r => r._d);
+  if (!rows.length) return;
+  if (rows.some(r => [r.Nilai_SLM, r.Nilai_SAS].some(v => v !== '' && (isNaN(Number(v)) || Number(v) < 0 || Number(v) > 100)))) { toast('Nilai harus berada pada rentang 0–100.', 'err'); return; }
+  $$('[data-act=saveNilai]').forEach(b => busy(b, true, 'Menyimpan…'));
+  const d = await safe(() => api('saveNilaiBatch', { tahun: S.tahun, semester: S.semester, rombel: n.rombel, mapel: n.mapel, records: rows.map(r => ({ NIS_NISN: r.NIS_NISN, Nama_Siswa: r.Nama_Siswa, Nilai_SLM: r.Nilai_SLM, Nilai_SAS: r.Nilai_SAS, Deskripsi_Capaian: r.Deskripsi_Capaian })) }));
+  $$('[data-act=saveNilai]').forEach(b => busy(b, false));
+  if (!d) return;
+  rows.forEach(r => r._d = false);
+  S.dash = null; S.leger = null; S.rapor = null;
+  drawNilai(); toast(d.updated + d.inserted ? `Nilai tersimpan (${d.updated} diperbarui, ${d.inserted} baru).` : 'Tidak ada perubahan.');
+}
+
+/* ====================== WALI KELAS ====================== */
+function viewWali() {
+  const u = S.user, locked = u.Role !== 'Admin', w = S.wali || {};
+  const rb = locked ? u.Wali_Rombel : (w.rombel || '');
+  $('#v-wali').innerHTML = `<div class="card filt" style="grid-template-columns:1fr auto"><div><label class="fl" for="wR">Rombel Perwalian</label>
+    <select class="sel" id="wR" ${locked ? 'disabled' : ''}>${locked ? `<option>${esc(rb)}</option>` : rombelOpt(rb)}</select></div>
+    <button class="btn btn-p" data-act="loadWali">${ic('groups')}Buka Data Perwalian</button></div><div id="waliBox" style="margin-top:20px"></div>`;
+  if (w.rows) drawWali(); else if (locked && rb) loadWali(); else $('#waliBox').innerHTML = `<div class="card empty">${ic('school')}<b>Pilih rombel perwalian</b>Isi ketidakhadiran dan catatan wali kelas.</div>`;
+}
+async function loadWali() {
+  const rombel = S.user.Role === 'Admin' ? $('#wR').value : S.user.Wali_Rombel;
+  if (!rombel) { toast('Pilih rombel terlebih dahulu.', 'warn'); return; }
+  if (!(await guard())) return;
+  const d = await safe(() => api('getWaliDataByFilter', { tahun: S.tahun, semester: S.semester, rombel }));
+  if (!d) return;
+  S.wali = { rombel, rows: d.data.map(r => Object.assign({}, r, { _d: false })) }; S.dirty = false; viewWali();
+}
+function drawWali() {
+  const w = S.wali;
+  $('#waliBox').innerHTML = `<div class="card sheet"><div class="ed-h"><div><h2>Kehadiran & Catatan — ${esc(w.rombel)}</h2><p class="muted" style="margin-top:4px">Isi jumlah hari tidak hadir dan catatan perkembangan siswa semester ini.</p></div>
+    <div class="acts"><button class="btn btn-p sm" data-act="saveWali">${ic('save')}Simpan Data</button></div></div>
+    <div class="shead g-wali"><span class="sc">No</span><span>NIS/NISN</span><span>Nama</span><span class="sc">Sakit (S)</span><span class="sc">Izin (I)</span><span class="sc">Alfa (A)</span><span>Catatan Wali Kelas</span></div>
+    ${w.rows.length ? w.rows.map((r, i) => `<div class="srow g-wali"><span class="sc muted no">${i + 1}</span><span class="nis">${esc(r.NIS_NISN)}</span><span class="nm">${esc(r.Nama_Siswa)}</span>
+      ${[['s', 'Sakit', 'c-s'], ['i', 'Izin', 'c-i'], ['a', 'Alfa', 'c-a']].map(([k, l, c]) => `<div class="${c}"><span class="cl">${l}</span><input class="nin" type="number" inputmode="numeric" min="0" value="${r[l]}" data-w="${l}" data-i="${i}" aria-label="${l} ${esc(r.Nama_Siswa)}"></div>`).join('')}
+      <div class="c-ct"><span class="cl">Catatan Wali Kelas</span><textarea class="dsc" rows="2" data-w="Catatan_Wali" data-i="${i}" placeholder="Catatan motivasi / perkembangan sikap…" aria-label="Catatan ${esc(r.Nama_Siswa)}">${esc(r.Catatan_Wali)}</textarea></div></div>`).join('')
+      : `<div class="empty">${ic('groups')}<b>Belum ada siswa di rombel ini</b></div>`}</div>`;
+}
+async function saveWali(btn) {
+  const w = S.wali; busy(btn, true, 'Menyimpan…');
+  const d = await safe(() => api('saveWaliDataBatch', { tahun: S.tahun, semester: S.semester, rombel: w.rombel, records: w.rows.map(r => ({ NIS_NISN: r.NIS_NISN, Nama_Siswa: r.Nama_Siswa, Sakit: r.Sakit, Izin: r.Izin, Alfa: r.Alfa, Catatan_Wali: r.Catatan_Wali })) }));
+  busy(btn, false); if (!d) return;
+  w.rows.forEach(r => r._d = false); S.dirty = false; S.leger = null; S.rapor = null; toast('Data wali kelas tersimpan.');
+}
+
+/* ====================== LEGER & LAPORAN ====================== */
+const SINGKAT = { 'matematika': 'MTK', 'bahasa indonesia': 'BIN', 'bahasa inggris': 'BIG', 'pendidikan pancasila': 'PP', 'pendidikan agama': 'PAI', 'pendidikan jasmani': 'PJOK' };
+function abbr(n) { const k = norm(n); if (SINGKAT[k]) return SINGKAT[k]; const w = String(n).split(/[\s\-&]+/).filter(x => x && !/^(dan|dan|of)$/i.test(x)); return w.length === 1 ? w[0].slice(0, 4).toUpperCase() : w.map(x => x[0]).join('').toUpperCase().slice(0, 5); }
+function viewLeger() {
+  const L = S.leger;
+  $('#v-leger').innerHTML = `<div class="card" style="padding:20px"><div class="tool"><select class="sel" id="lR" style="max-width:260px" data-chg="lgR">${rombelOpt(L ? L.rombel : '', false)}</select>
+    <div class="iw" style="flex:1;min-width:200px"><span class="ms">search</span><input class="inp" id="lQ" placeholder="Cari nama siswa atau NISN…" value="${esc(S.legerUI.q)}" style="height:42px"></div>
+    <div class="chips" id="lF">${['Semua', 'Tuntas', 'Perlu Bimbingan', 'Belum Lengkap'].map(f => `<button class="fc ${S.legerUI.f === f ? 'on' : ''}" data-act="lf" data-f="${f}">${f}</button>`).join('')}</div>
+    <div style="display:flex;gap:10px;margin-left:auto"><button class="btn btn-p sm" data-act="xls">${ic('download')}Unduh Excel</button><button class="btn btn-p sm" style="background:var(--primary-d)" data-act="lpdf">${ic('print')}Unduh PDF</button></div></div></div>
+    <div id="lBox" style="margin-top:20px"></div>`;
+  if (L) drawLeger(); else $('#lBox').innerHTML = `<div class="card empty">${ic('table_chart')}<b>Pilih rombel</b>Leger, grafik, dan komposisi ketuntasan akan tampil di sini.</div>`;
+}
+async function loadLeger(rombel) {
+  if (!rombel) { S.leger = null; return viewLeger(); }
+  $('#lBox').innerHTML = `<div class="two"><div class="sk" style="height:300px"></div><div class="sk" style="height:300px"></div></div><div class="sk" style="height:400px;margin-top:20px"></div>`;
+  const d = await safe(() => api('getLegerRombel', { tahun: S.tahun, semester: S.semester, rombel }));
+  if (!d) return;
+  S.leger = Object.assign(d, { rombel }); S.legerUI.page = 1; drawLeger();
+}
+function legerRows() {
+  const L = S.leger, U = S.legerUI, q = norm(U.q);
+  let r = L.leger.map((x, i) => Object.assign({ _i: i }, x)).filter(x => (U.f === 'Semua' || x.status === U.f) && (!q || norm(x.Nama_Siswa).includes(q) || norm(x.NIS_NISN).includes(q)));
+  if (U.sort) { const { k, d } = U.sort; r.sort((a, b) => { const x = k === 'nama' ? norm(a.Nama_Siswa) : (a.rata == null ? -1 : a.rata), y = k === 'nama' ? norm(b.Nama_Siswa) : (b.rata == null ? -1 : b.rata); return (x > y ? 1 : x < y ? -1 : 0) * d; }); }
+  return r;
+}
+function drawLeger() {
+  const L = S.leger, st = L.status, tot = L.leger.length, PS = 10;
+  const rows = legerRows(), pages = Math.max(1, Math.ceil(rows.length / PS)); if (S.legerUI.page > pages) S.legerUI.page = pages;
+  const view = rows.slice((S.legerUI.page - 1) * PS, S.legerUI.page * PS);
+  const C = 2 * Math.PI * 68, seg = [[st.Tuntas, 'var(--primary)', 'Tuntas'], [st['Perlu Bimbingan'], 'var(--danger)', 'Perlu Bimbingan'], [st['Belum Lengkap'], '#7b8686', 'Belum Lengkap']];
+  let off = 0; const arcs = seg.map(([v, c]) => { const l = tot ? v / tot * C : 0; const el = `<circle cx="85" cy="85" r="68" fill="none" stroke="${c}" stroke-width="18" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-off}" transform="rotate(-90 85 85)"/>`; off += l; return el; }).join('');
+  const kktps = [...new Set(L.mapel.map(m => m.kktp))];
+  const sortIc = k => `<span class="sortb">${ic('unfold_more')}</span>`;
+  $('#lBox').innerHTML = `<div class="two"><div class="card"><div class="card-h" style="margin-bottom:4px"><div><h2>Rata-rata Nilai & % Tuntas per Mapel</h2><p class="muted" style="font-size:12px;margin-top:2px">Capaian kompetensi ${esc(L.rombel)}</p></div><span class="chip ok">KKTP ${kktps.length === 1 ? kktps[0] : kktps.join('/')}</span></div>
+      ${L.mapel.length ? `<div class="bars" style="margin-top:14px">${L.mapel.map(m => `<div class="bcol" title="${esc(m.nama)}"><span class="v">${m.rata == null ? '-' : m.rata.toFixed(1)}</span><div class="tr"><i style="height:${m.rata || 0}%"></i></div><span class="a">${esc(abbr(m.nama))}</span><span class="p">${m.persenTuntas == null ? '-' : m.persenTuntas + '%'}</span></div>`).join('')}</div>
+      <details style="margin-top:10px;font-size:12px" class="muted"><summary style="cursor:pointer">Keterangan singkatan</summary><div style="margin-top:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:2px 12px">${L.mapel.map(m => `<span><b>${esc(abbr(m.nama))}</b> = ${esc(m.nama)}</span>`).join('')}</div></details>` : `<div class="empty">${ic('info')}<b>Belum ada mata pelajaran</b></div>`}</div>
+    <div class="card"><div class="card-h" style="margin-bottom:4px"><div><h2>Komposisi Status Ketuntasan</h2><p class="muted" style="font-size:12px;margin-top:2px">Distribusi status ${tot} siswa aktif</p></div></div>
+      <div class="donut" style="margin-top:18px"><div class="dn"><svg viewBox="0 0 170 170" role="img" aria-label="Komposisi status"><circle cx="85" cy="85" r="68" fill="none" stroke="rgba(23,61,62,.08)" stroke-width="18"/>${arcs}</svg><div class="c"><b>${tot}</b><small>Total Siswa</small></div></div>
+      <div class="lg">${seg.map(([v, c, l]) => `<div><i style="background:${c}"></i>${l}<b>${v} (${tot ? Math.round(v / tot * 100) : 0}%)</b></div>`).join('')}</div></div></div></div>
+    <div class="card" style="margin-top:20px;padding:24px 20px"><div class="card-h" style="padding:0 4px"><div><h2>Leger Nilai Siswa — ${esc(L.rombel)}</h2><p class="muted" style="font-size:12px;margin-top:2px">Klik judul kolom untuk mengurutkan</p></div><span class="lnk" style="pointer-events:none">Menampilkan ${rows.length} dari ${tot} siswa</span></div>
+    <div class="tw"><table class="lt"><thead><tr><th rowspan="2">No</th><th rowspan="2" class="l"><button class="sortb" data-act="sort" data-k="nama" style="font-weight:600">Nama Siswa${sortIc()}</button></th><th rowspan="2">NISN</th><th colspan="${Math.max(1, L.mapel.length)}">Nilai Akhir Mata Pelajaran</th><th rowspan="2"><button class="sortb" data-act="sort" data-k="rata" style="font-weight:600">Rata-rata${sortIc()}</button></th><th colspan="3">Kehadiran</th><th rowspan="2">Status</th></tr>
+      <tr>${L.mapel.map(m => `<th title="${esc(m.nama)}">${esc(abbr(m.nama))}</th>`).join('') || '<th>-</th>'}<th>S</th><th>I</th><th>A</th></tr></thead>
+      <tbody>${view.map((x, n) => `<tr><td class="muted">${(S.legerUI.page - 1) * PS + n + 1}</td><td class="l" style="font-weight:600;color:var(--ink)">${esc(x.Nama_Siswa)}</td><td>${esc(x.NIS_NISN)}</td>${x.nilai.map((v, j) => `<td class="${v != null && v < L.mapel[j].kktp ? 'low' : ''}">${v == null ? '-' : v}</td>`).join('') || '<td>-</td>'}<td class="rt">${x.rata == null ? '-' : x.rata.toFixed(1)}</td><td>${x.Sakit}</td><td>${x.Izin}</td><td>${x.Alfa}</td><td><span class="chip ${x.status === 'Tuntas' ? 'ok' : x.status === 'Perlu Bimbingan' ? 'bad' : 'none'}">${x.status}</span></td></tr>`).join('') || `<tr><td colspan="${L.mapel.length + 8}"><div class="empty">${ic('search')}<b>Tidak ada data yang cocok</b>Ubah kata kunci atau filter status.</div></td></tr>`}</tbody></table></div>
+    <div class="pg"><span class="muted">Halaman ${S.legerUI.page} dari ${pages}</span><div class="n"><button data-act="pg" data-p="${S.legerUI.page - 1}" ${S.legerUI.page <= 1 ? 'disabled' : ''} aria-label="Sebelumnya">${ic('chevron_left')}</button>${Array.from({ length: Math.min(pages, 5) }, (_, k) => { const p = Math.min(Math.max(1, S.legerUI.page - 2), Math.max(1, pages - 4)) + k; return p <= pages ? `<button class="${p === S.legerUI.page ? 'on' : ''}" data-act="pg" data-p="${p}">${p}</button>` : ''; }).join('')}<button data-act="pg" data-p="${S.legerUI.page + 1}" ${S.legerUI.page >= pages ? 'disabled' : ''} aria-label="Berikutnya">${ic('chevron_right')}</button></div></div></div>`;
+}
+async function exportXls() {
+  const L = S.leger; if (!L) { toast('Pilih rombel terlebih dahulu.', 'warn'); return; }
+  await safe(async () => {
+    await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.mini.min.js');
+    const head = ['No', 'NIS/NISN', 'Nama Siswa', ...L.mapel.map(m => m.nama), 'Rata-rata', 'Sakit', 'Izin', 'Alfa', 'Status', 'Catatan Wali Kelas'];
+    const data = L.leger.map((x, i) => [i + 1, x.NIS_NISN, x.Nama_Siswa, ...x.nilai.map(v => v == null ? '' : v), x.rata == null ? '' : x.rata, x.Sakit, x.Izin, x.Alfa, x.status, x.Catatan_Wali]);
+    const ws = XLSX.utils.aoa_to_sheet([head, ...data]); ws['!cols'] = head.map((h, i) => ({ wch: i === 2 ? 30 : i === head.length - 1 ? 40 : 12 }));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Leger'); XLSX.writeFile(wb, `Leger_${L.rombel.replace(/[^\w-]+/g, '_')}_${S.tahun.replace('/', '-')}_${S.semester}.xlsx`);
+    toast('File Excel berhasil dibuat.');
+  });
+}
+function printLeger() {
+  const L = S.leger; if (!L) { toast('Pilih rombel terlebih dahulu.', 'warn'); return; }
+  const s = L.settings || S.settings || {};
+  $('#printArea').innerHTML = `<div style="text-align:center;margin-bottom:10px"><b style="font-size:14px">LEGER REKAPITULASI HASIL BELAJAR PESERTA DIDIK</b><br><b>${esc(s.NAMA_SEKOLAH || 'SMKN 4 Seram Bagian Timur')}</b><br>Kelas ${esc(L.rombel)} | Tahun Pelajaran ${esc(S.tahun)} | Semester ${esc(S.semester)}</div>
+  <table><thead><tr><th rowspan="2">No</th><th rowspan="2">NISN</th><th rowspan="2" class="l">Nama</th><th colspan="${L.mapel.length}">Nilai Akhir</th><th rowspan="2">Rata</th><th colspan="3">Hadir</th><th rowspan="2">Status</th></tr><tr>${L.mapel.map(m => `<th>${esc(abbr(m.nama))}</th>`).join('')}<th>S</th><th>I</th><th>A</th></tr></thead><tbody>
+  ${L.leger.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.NIS_NISN)}</td><td class="l">${esc(x.Nama_Siswa)}</td>${x.nilai.map(v => `<td>${v == null ? '-' : v}</td>`).join('')}<td><b>${x.rata == null ? '-' : x.rata.toFixed(1)}</b></td><td>${x.Sakit}</td><td>${x.Izin}</td><td>${x.Alfa}</td><td>${x.status}</td></tr>`).join('')}</tbody></table>
+  <p style="margin-top:6px;font-size:10px">${L.mapel.map(m => `${esc(abbr(m.nama))} = ${esc(m.nama)}`).join('; ')}</p>
+  <div style="display:flex;justify-content:space-between;margin-top:26px"><div>Mengetahui,<br>Kepala Sekolah<div style="height:60px"></div><u><b>${esc(s.KEPSEK_NAMA || '')}</b></u><br>NIP. ${esc(s.KEPSEK_NIP || '')}</div><div>${esc(s.TEMPAT_RAPOR || '')}, ${tglID(new Date())}<br>Wali Kelas ${esc(L.rombel)}<div style="height:60px"></div><u><b>${esc((L.rombelInfo || {}).Nama_Wali_Kelas || '..........................')}</b></u></div></div>`;
+  window.print();
+}
+
+/* ====================== RAPOR PDF ====================== */
+function viewRapor() {
+  const R = S.rapor || {}, s = S.settings, u = S.user, locked = u.Role === 'Guru' && false;
+  const rb = R.rombel || '', sis = rb ? S.siswa.filter(x => norm(x.Nama_Rombel) === norm(rb)) : [];
+  const tgl = R.tgl || `${s.TEMPAT_RAPOR || 'Bula'}, ${tglID(new Date())}`;
+  $('#v-rapor').innerHTML = `<div class="card" style="padding:22px"><h2 style="font-size:17px;margin-bottom:14px;display:flex;gap:8px;align-items:center">${ic('tune')}Filter & Pengaturan Cetak Rapor</h2>
+    <div class="filt" style="grid-template-columns:1fr 1.4fr auto"><div><label class="fl" for="rR">Pilih Rombel</label><select class="sel" id="rR" data-chg="rpR">${rombelOpt(rb, false)}</select></div>
+    <div><label class="fl" for="rS">Pilih Siswa</label><select class="sel" id="rS">${sis.length ? sis.map((x, i) => `<option value="${i}" ${R.idx === i ? 'selected' : ''}>${esc(x.Nama_Siswa)} — NISN ${esc(x.NIS_NISN || '-')}</option>`).join('') : '<option value="">-- Pilih rombel dahulu --</option>'}</select></div>
+    <button class="btn btn-p" data-act="rapor">${ic('visibility')}Tampilkan Pratinjau</button></div>
+    <div class="rsetting"><div><label class="fl" for="rT">Tempat / Tanggal</label><input class="inp" id="rT" value="${esc(tgl)}" data-pr="tgl"></div><div><label class="fl" for="rK">Nama Kepala Sekolah</label><input class="inp" id="rK" value="${esc(R.kep !== undefined ? R.kep : s.KEPSEK_NAMA || '')}" data-pr="kep"></div><div><label class="fl" for="rN">NIP</label><input class="inp" id="rN" value="${esc(R.nip !== undefined ? R.nip : s.KEPSEK_NIP || '')}" data-pr="nip"></div></div>
+    ${u.Role === 'Admin' ? `<div style="margin-top:12px;text-align:right"><button class="lnk" data-act="saveSet">Simpan sebagai pengaturan bawaan</button></div>` : ''}</div>
+    <div id="rBox"></div>`;
+  if (R.data) drawRapor();
+}
+async function loadRapor() {
+  const rombel = $('#rR').value, idx = Number($('#rS').value);
+  if (!rombel || isNaN(idx)) { toast('Pilih rombel dan siswa terlebih dahulu.', 'warn'); return; }
+  const key = [rombel, S.tahun, S.semester].join('|');
+  S.rapor = Object.assign(S.rapor || {}, { rombel, idx, tgl: $('#rT').value, kep: $('#rK').value, nip: $('#rN').value });
+  if (!S.rapor.data || S.rapor.key !== key) {
+    $('#rBox').innerHTML = `<div class="sk" style="height:420px;margin-top:16px"></div>`;
+    const d = await safe(() => api('getRaporBatch', { tahun: S.tahun, semester: S.semester, rombel }));
+    if (!d) { $('#rBox').innerHTML = ''; return; }
+    S.rapor.data = d; S.rapor.key = key;
+  }
+  drawRapor();
+}
+function predikat(a, k) { return a >= 90 ? 'sangat baik' : a >= k ? 'baik' : 'perlu bimbingan lebih lanjut'; }
+function paperHTML(x, R) {
+  const D = R.data, s = D.settings, info = D.rombelInfo || {}, nama = s.NAMA_SEKOLAH || 'SMK Negeri 4 Seram Bagian Timur';
+  const rows = x.nilai.map((n, i) => { const has = n.nilai !== null && n.nilai !== undefined; const ds = has ? (String(n.deskripsi || '').trim() || `Menunjukkan penguasaan yang ${predikat(n.nilai, n.kktp)} dalam memahami materi dan capaian pembelajaran mata pelajaran ${n.mapel} pada semester ini.`) : '-'; return `<tr><td class="c">${i + 1}</td><td>${esc(n.mapel)}</td><td class="c"><b>${has ? n.nilai : '-'}</b></td><td>${esc(ds)}</td></tr>`; }).join('');
+  return `<div class="kop"><div class="lg2">${ic('school')}</div><div class="t"><small>${esc(s.INSTANSI || '')}</small><b>${esc(nama)}</b>${s.ALAMAT_SEKOLAH ? `<small>${esc(s.ALAMAT_SEKOLAH)}</small>` : ''}</div><div style="width:56px"></div></div>
+  <div class="jd"><b>Laporan Hasil Belajar (Rapor)</b><span>Kurikulum Merdeka • Tahun Pelajaran ${esc(S.tahun)}</span></div>
+  <div class="idb"><div><span>Nama Peserta Didik</span><span>: <b>${esc(x.Nama_Siswa)}</b></span></div><div><span>Kelas / Rombel</span><span>: ${esc(R.rombel)}</span></div><div><span>NISN / NIS</span><span>: ${esc(x.NIS_NISN || '-')}</span></div><div><span>Fase</span><span>: ${esc(info.Fase_Tingkat || '-')}</span></div><div><span>Nama Sekolah</span><span>: ${esc(nama)}</span></div><div><span>Semester</span><span>: ${esc(S.semester)}</span></div></div>
+  <h4>A. Capaian Hasil Belajar</h4><table class="tp"><thead><tr><th class="c" style="width:34px">No</th><th style="width:30%">Mata Pelajaran</th><th class="c" style="width:70px">Nilai Akhir</th><th>Capaian Kompetensi</th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="c">Belum ada mata pelajaran.</td></tr>'}</tbody></table>
+  <h4>B. Ketidakhadiran</h4><table class="ab"><tr><td>Sakit</td><td>${x.sakit} hari</td></tr><tr><td>Izin</td><td>${x.izin} hari</td></tr><tr><td>Tanpa Keterangan</td><td>${x.alfa} hari</td></tr></table>
+  <h4>C. Catatan Wali Kelas</h4><div class="box">${esc(x.catatan || '-')}</div>
+  <h4>D. Tanggapan Orang Tua/Wali</h4><div class="box" style="min-height:52px"></div>
+  <div class="ttd"><div>Mengetahui,<br>Orang Tua/Wali<div class="sp"></div><div style="border-bottom:1px solid #333;width:150px"></div></div><div><br>Wali Kelas<div class="sp"></div><u>${esc(info.Nama_Wali_Kelas || '..........................')}</u></div><div>${esc(R.tgl)}<br>Kepala Sekolah<div class="sp"></div><u>${esc(R.kep || '..........................')}</u><br>NIP. ${esc(R.nip || '')}</div></div>`;
+}
+function drawRapor() {
+  const R = S.rapor, x = R.data.siswa.filter(y => true)[R.idx]; const total = R.data.siswa.length;
+  if (!x) { $('#rBox').innerHTML = `<div class="card empty" style="margin-top:16px">${ic('info')}<b>Siswa tidak ditemukan</b></div>`; return; }
+  $('#rBox').innerHTML = `<div class="nv"><button class="btn btn-g sm" data-act="rnav" data-d="-1" ${R.idx <= 0 ? 'disabled' : ''}>${ic('chevron_left')}Sebelumnya</button><button class="btn btn-g sm" data-act="rnav" data-d="1" ${R.idx >= total - 1 ? 'disabled' : ''}>Berikutnya${ic('chevron_right')}</button><span class="hint">Siswa ${R.idx + 1} dari ${total}</span><span class="sp"></span>
+    <button class="btn btn-g sm" data-act="rpdfAll">${ic('download')}Semua Siswa (PDF)</button><button class="btn btn-p sm" data-act="rpdf">${ic('download')}Unduh PDF Rapor</button></div>
+    <div class="paperwrap" id="pw"><div class="paperfit" id="pf"><div class="paper" id="paper">${paperHTML(x, R)}</div></div></div>`;
+  fitPaper();
+}
+function fitPaper() {
+  const pw = $('#pw'), pf = $('#pf'); if (!pw || !pf) return;
+  const sc = Math.min(1, (pw.parentElement.clientWidth - 2) / 794);
+  pf.style.transform = `scale(${sc})`; pf.style.width = '794px';
+  pw.style.height = (pf.offsetHeight * sc) + 'px'; pw.style.justifyContent = sc < 1 ? 'flex-start' : 'center';
+}
+async function rpdf(all, btn) {
+  const R = S.rapor; busy(btn, true, 'Menyiapkan PDF…');
+  await safe(async () => {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
+    const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff';
+    const list = all ? R.data.siswa : [R.data.siswa[R.idx]];
+    host.innerHTML = list.map((x, i) => `<div class="paper" style="box-shadow:none;border-radius:0;${i < list.length - 1 ? 'page-break-after:always;' : ''}">${paperHTML(x, R)}</div>`).join('');
+    document.body.appendChild(host);
+    const nm = all ? `Rapor_${R.rombel}` : `Rapor_${list[0].Nama_Siswa}_${R.rombel}`;
+    try { await html2pdf().set({ margin: [8, 0, 8, 0], filename: nm.replace(/[^\w-]+/g, '_') + '.pdf', image: { type: 'jpeg', quality: .92 }, html2canvas: { scale: all ? 1.5 : 2, useCORS: true, logging: false, windowWidth: 794 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: 'tr' } }).from(host).save(); toast('PDF rapor berhasil dibuat.'); }
+    finally { host.remove(); }
+  });
+  busy(btn, false);
+}
+
+/* ====================== MASTER DATA ====================== */
+function viewMaster() {
+  const t = S.master.tab, T = [['siswa', 'Data Siswa'], ['rombel', 'Rombel'], ['mapel', 'Mata Pelajaran'], ['akun', 'Guru & Akun']];
+  $('#v-master').innerHTML = `<div class="tabs" role="tablist">${T.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" role="tab" data-act="mtab" data-t="${k}">${l}</button>`).join('')}</div><div id="mBox"></div>`;
+  ({ siswa: mSiswa, rombel: mRombel, mapel: mMapel, akun: mAkun })[t]();
+}
+const fld = (id, label, inner, hint) => `<div><label class="fl" for="${id}">${label}</label>${inner}${hint ? `<p class="hint" style="margin-top:4px">${hint}</p>` : ''}</div>`;
+function mSiswa() {
+  const e = S.master.edit.siswa, q = norm(S.master.qs || ''), list = S.siswa.filter(s => !q || norm(s.Nama_Siswa).includes(q) || norm(s.NIS_NISN).includes(q) || norm(s.Nama_Rombel).includes(q));
+  $('#mBox').innerHTML = `<div class="mg"><div class="card"><div class="card-h"><h2>${e ? 'Edit Data Siswa' : 'Tambah Siswa (Massal)'}</h2>${e ? `<button class="lnk" data-act="mcancel">Batal</button>` : ''}</div>
+    <div class="fm"><p class="hint">Pilih rombel, lalu tempel daftar siswa. Format: <b>NIS ; Nama Lengkap ; L/P</b> (satu siswa per baris). Data yang NIS-nya sudah ada akan diperbarui, bukan digandakan.</p>
+    ${fld('msR', 'Rombel tujuan', `<select class="sel" id="msR">${rombelOpt(e ? e.Nama_Rombel : '', false)}</select>`)}
+    ${fld('msT', 'Daftar siswa', `<textarea class="txt" id="msT" rows="8" style="font-family:ui-monospace,monospace;font-size:12px" placeholder="2026001 ; Ahmad Fauzi ; L&#10;2026002 ; Siti Aminah ; P">${e ? esc(`${e.NIS_NISN} ; ${e.Nama_Siswa} ; ${e.Jenis_Kelamin}`) : ''}</textarea>`)}
+    <button class="btn btn-p" data-act="msave">${ic('save')}Simpan Daftar Siswa</button></div></div>
+    <div class="card"><div class="card-h"><div style="display:flex;gap:10px;align-items:center"><h2>Daftar Siswa</h2><span class="chip ok">${S.siswa.length} siswa</span></div><div class="iw" style="width:min(260px,100%)"><span class="ms">search</span><input class="inp" style="height:40px" id="mq" placeholder="Cari nama, NISN, rombel…" value="${esc(S.master.qs || '')}"></div></div>
+    <div class="mmax"><table class="mt"><thead><tr><th>NIS/NISN</th><th>Nama Siswa</th><th>L/P</th><th>Rombel</th><th class="ac">Aksi</th></tr></thead><tbody id="msBody">${siswaRows(list)}</tbody></table></div></div></div>`;
+}
+function siswaRows(list) { const sh = list.slice(0, 80); return (sh.map(s => `<tr><td>${esc(s.NIS_NISN)}</td><td style="font-weight:600;color:var(--ink)">${esc(s.Nama_Siswa)}</td><td>${esc(s.Jenis_Kelamin)}</td><td><span class="chip ok" style="height:22px">${esc(s.Nama_Rombel)}</span></td><td class="ac"><button class="e" data-act="medit" data-t="siswa" data-id="${esc(s.ID_Siswa)}">Edit</button><button class="d" data-act="mdel" data-t="siswa" data-id="${esc(s.ID_Siswa)}">Hapus</button></td></tr>`).join('') || `<tr><td colspan="5"><div class="empty">${ic('groups')}<b>Belum ada siswa</b></div></td></tr>`) + (list.length > 80 ? `<tr><td colspan="5" class="muted" style="text-align:center">Menampilkan 80 dari ${list.length}. Gunakan pencarian untuk mempersempit.</td></tr>` : ''); }
+const FASE = ['Fase E (Kelas X)', 'Fase F (Kelas XI)', 'Fase F (Kelas XII)'], FASE_M = ['Semua Fase (Fase E & F)', 'Fase E (Kelas X)', 'Fase F (Kelas XI & XII)', 'Fase F (Kelas XI)', 'Fase F (Kelas XII)'];
+function mRombel() {
+  const e = S.master.edit.rombel || {};
+  $('#mBox').innerHTML = `<div class="mg"><div class="card"><div class="card-h"><h2>${e.ID_Rombel ? 'Edit Rombel' : 'Tambah Rombel'}</h2>${e.ID_Rombel ? `<button class="lnk" data-act="mcancel">Batal</button>` : ''}</div><div class="fm">
+    ${fld('mrN', 'Nama rombel (kelas)', `<input class="inp" id="mrN" placeholder="Contoh: X TKJ 1" value="${esc(e.Nama_Rombel || '')}">`)}
+    ${fld('mrF', 'Fase Kurikulum Merdeka', `<select class="sel" id="mrF">${FASE.map(f => `<option ${f === (e.Fase_Tingkat || FASE[0]) ? 'selected' : ''}>${f}</option>`).join('')}</select>`)}
+    ${fld('mrW', 'Nama wali kelas', `<input class="inp" id="mrW" placeholder="Nama lengkap dan gelar" value="${esc(e.Nama_Wali_Kelas || '')}">`)}
+    <button class="btn btn-p" data-act="msave">${ic('save')}Simpan Rombel</button></div></div>
+    <div class="card"><div class="card-h"><h2>Daftar Rombel</h2><span class="chip ok">${S.rombel.length} rombel</span></div><div class="mmax"><table class="mt"><thead><tr><th>Rombel</th><th>Fase</th><th>Wali Kelas</th><th>Siswa</th><th class="ac">Aksi</th></tr></thead><tbody>${S.rombel.map(r => `<tr><td style="font-weight:600;color:var(--ink)">${esc(r.Nama_Rombel)}</td><td>${esc(r.Fase_Tingkat)}</td><td>${esc(r.Nama_Wali_Kelas || '-')}</td><td>${S.siswa.filter(s => norm(s.Nama_Rombel) === norm(r.Nama_Rombel)).length}</td><td class="ac"><button class="e" data-act="medit" data-t="rombel" data-id="${esc(r.ID_Rombel)}">Edit</button><button class="d" data-act="mdel" data-t="rombel" data-id="${esc(r.ID_Rombel)}">Hapus</button></td></tr>`).join('') || `<tr><td colspan="5"><div class="empty">${ic('meeting_room')}<b>Belum ada rombel</b></div></td></tr>`}</tbody></table></div></div></div>`;
+}
+function mMapel() {
+  const e = S.master.edit.mapel || {}, ff = S.master.ff || '', list = S.mapel.filter(m => !ff || m.Fase_Tingkat === ff);
+  $('#mBox').innerHTML = `<div class="mg"><div class="card"><div class="card-h"><h2>${e.ID_Mapel ? 'Edit Mata Pelajaran' : 'Tambah Mata Pelajaran'}</h2>${e.ID_Mapel ? `<button class="lnk" data-act="mcancel">Batal</button>` : ''}</div><div class="fm">
+    ${fld('mmN', 'Nama mata pelajaran', `<input class="inp" id="mmN" placeholder="Contoh: Matematika" value="${esc(e.Nama_Mapel || '')}">`)}
+    ${fld('mmF', 'Kelompok fase / tingkat', `<select class="sel" id="mmF">${FASE_M.map(f => `<option value="${f}" ${f === (e.Fase_Tingkat || FASE_M[0]) ? 'selected' : ''}>${f.replace('Semua Fase (Fase E & F)', 'Semua Fase (Kelas X, XI, XII)')}</option>`).join('')}</select>`, 'Pilih "Fase F (Kelas XI)" bila mapel hanya diajarkan di kelas XI.')}
+    ${fld('mmK', 'KKTP (kriteria ketercapaian)', `<input class="inp" id="mmK" type="number" min="0" max="100" value="${e.KKTP || 75}">`)}
+    <button class="btn btn-p" data-act="msave">${ic('save')}Simpan Mata Pelajaran</button></div></div>
+    <div class="card"><div class="card-h"><h2>Mata Pelajaran per Fase</h2><select class="sel" style="width:auto;height:38px" data-chg="mff"><option value="">Tampilkan semua</option>${FASE_M.map(f => `<option ${f === ff ? 'selected' : ''}>${f}</option>`).join('')}</select></div><div class="mmax"><table class="mt"><thead><tr><th>Mata Pelajaran</th><th>Fase</th><th>KKTP</th><th class="ac">Aksi</th></tr></thead><tbody>${list.map(m => `<tr><td style="font-weight:600;color:var(--ink)">${esc(m.Nama_Mapel)}</td><td>${esc(m.Fase_Tingkat)}</td><td>${m.KKTP}</td><td class="ac"><button class="e" data-act="medit" data-t="mapel" data-id="${esc(m.ID_Mapel)}">Edit</button><button class="d" data-act="mdel" data-t="mapel" data-id="${esc(m.ID_Mapel)}">Hapus</button></td></tr>`).join('') || `<tr><td colspan="4"><div class="empty">${ic('menu_book')}<b>Belum ada mata pelajaran</b></div></td></tr>`}</tbody></table></div></div></div>`;
+}
+function mAkun() {
+  const e = S.master.edit.akun || {}, q = norm(S.master.qa || ''), list = S.users.filter(u => !q || norm(u.Nama_Lengkap).includes(q) || norm(u.NIP).includes(q) || norm(u.Username).includes(q));
+  $('#mBox').innerHTML = `<div class="mg"><div class="card"><div class="card-h" style="align-items:flex-start"><div><h2>${e.ID_User ? 'Edit Akun' : 'Tambah Akun Baru'}</h2><p class="hint" style="margin-top:2px">Kelola akses guru, wali kelas, dan pimpinan.</p></div>${e.ID_User ? `<button class="lnk" data-act="mcancel">Batal</button>` : `<span class="sic" style="width:44px;height:44px;background:#bff3f1;color:#00504f;border-radius:14px">${ic('person_add')}</span>`}</div><div class="fm">
+    ${fld('maN', 'Nama lengkap', `<input class="inp" id="maN" placeholder="Contoh: Drs. Ahmad Fauzi, M.Pd" value="${esc(e.Nama_Lengkap || '')}">`)}
+    ${fld('maP', 'NIP', `<input class="inp" id="maP" placeholder="-" value="${esc(e.NIP && e.NIP !== '-' ? e.NIP : '')}">`)}
+    <div class="grid2">${fld('maU', 'Username', `<input class="inp" id="maU" autocomplete="off" value="${esc(e.Username || '')}">`)}${fld('maW', 'Password', `<div class="iw"><input class="inp" style="padding-left:14px" id="maW" type="password" autocomplete="new-password" placeholder="${e.ID_User ? 'Kosongkan = tidak diubah' : 'Minimal 6 karakter'}"><button type="button" class="eye" data-act="eye" aria-label="Tampilkan"><span class="ms">visibility</span></button></div>`)}</div>
+    <div class="grid2">${fld('maR', 'Peran', `<select class="sel" id="maR">${[['Guru', 'Guru'], ['Kepsek', 'Kepala Sekolah'], ['Admin', 'Admin']].map(([v, l]) => `<option value="${v}" ${(e.Role || 'Guru') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}${fld('maB', 'Wali rombel', `<select class="sel" id="maB"><option value="">- Bukan wali kelas -</option>${S.rombel.map(r => `<option ${r.Nama_Rombel === e.Wali_Rombel ? 'selected' : ''}>${esc(r.Nama_Rombel)}</option>`).join('')}</select>`)}</div>
+    ${fld('maM', 'Mata pelajaran diampu (opsional)', `<input class="inp" id="maM" placeholder="Pisahkan dengan koma. Kosong = semua mapel" value="${esc(e.Mapel_Diampu_Teks || '')}">`, 'Jika diisi, guru hanya dapat menginput nilai untuk mapel ini.')}
+    <div style="display:flex;gap:10px"><button class="btn btn-p" data-act="msave" style="flex:1">${ic('save')}Simpan Akun</button><button class="btn btn-g" data-act="mcancel">Reset</button></div></div></div>
+    <div class="card"><div class="card-h"><div style="display:flex;gap:10px;align-items:center"><h2>Daftar Guru & Akun</h2><span class="chip ok">${S.users.length} akun</span></div><div class="iw" style="width:min(260px,100%)"><span class="ms">search</span><input class="inp" style="height:40px" id="mqa" placeholder="Cari nama, NIP, username…" value="${esc(S.master.qa || '')}"></div></div>
+    <div class="mmax"><table class="mt"><thead><tr><th>Nama & NIP</th><th>Username</th><th>Peran</th><th>Wali Rombel</th><th class="ac">Aksi</th></tr></thead><tbody id="maBody">${akunRows(list)}</tbody></table></div></div></div>`;
+}
+function akunRows(list) { return list.map(u => `<tr><td><b style="color:var(--ink)">${esc(u.Nama_Lengkap)}</b><small>${esc(u.NIP || '-')}</small></td><td>${esc(u.Username)}</td><td><span class="rolep r-${u.Role}">${u.Role === 'Kepsek' ? 'Kepsek' : u.Role}</span></td><td>${esc(u.Wali_Rombel || '-')}</td><td class="ac"><button class="e" data-act="medit" data-t="akun" data-id="${esc(u.ID_User)}">Edit</button>${u.ID_User === S.user.ID_User ? '' : `<button class="d" data-act="mdel" data-t="akun" data-id="${esc(u.ID_User)}">Hapus</button>`}</td></tr>`).join('') || `<tr><td colspan="5"><div class="empty">${ic('groups')}<b>Tidak ada akun yang cocok</b></div></td></tr>`; }
+
+async function masterSave(btn) {
+  const t = S.master.tab, e = S.master.edit[t] || {}, v = id => ($('#' + id) || {}).value || '';
+  let action, body, after;
+  if (t === 'siswa') {
+    const rombel = v('msR'), lines = v('msT').split('\n').map(l => l.trim()).filter(Boolean);
+    if (!rombel || !lines.length) { toast('Pilih rombel dan isi daftar siswa.', 'warn'); return; }
+    action = 'saveMasterSiswaBulk';
+    body = { siswaList: lines.map((l, i) => { const p = l.split(/[;\t]/).map(x => x.trim()); const it = p.length >= 2 ? { NIS_NISN: p[0], Nama_Siswa: p[1], Jenis_Kelamin: p[2] || 'L' } : { NIS_NISN: '', Nama_Siswa: p[0], Jenis_Kelamin: 'L' }; it.Nama_Rombel = rombel; if (e.ID_Siswa && i === 0) it.ID_Siswa = e.ID_Siswa; return it; }) };
+  } else if (t === 'rombel') { if (!v('mrN').trim()) { toast('Nama rombel wajib diisi.', 'warn'); return; } action = 'saveMasterRombel'; body = { data: { ID_Rombel: e.ID_Rombel || '', Nama_Rombel: v('mrN').trim(), Fase_Tingkat: v('mrF'), Nama_Wali_Kelas: v('mrW').trim() } }; }
+  else if (t === 'mapel') { if (!v('mmN').trim()) { toast('Nama mata pelajaran wajib diisi.', 'warn'); return; } action = 'saveMasterMapel'; body = { data: { ID_Mapel: e.ID_Mapel || '', Nama_Mapel: v('mmN').trim(), Fase_Tingkat: v('mmF'), KKTP: v('mmK') } }; }
+  else { if (!v('maN').trim() || !v('maU').trim()) { toast('Nama lengkap dan username wajib diisi.', 'warn'); return; } action = 'saveMasterUser'; body = { data: { ID_User: e.ID_User || '', Nama_Lengkap: v('maN').trim(), NIP: v('maP').trim(), Username: v('maU').trim(), Password: v('maW'), Role: v('maR'), Wali_Rombel: v('maB'), Mapel_Diampu: v('maM').trim() } }; }
+  busy(btn, true, 'Menyimpan…');
+  const d = await safe(async () => { const r = await api(action, body); await loadInit(); return r; });
+  busy(btn, false); if (!d) return;
+  S.master.edit[t] = null; S.dash = null; S.leger = null; S.rapor = null; toast(d.message || 'Tersimpan.'); viewMaster();
+}
+async function masterDel(t, id) {
+  const map = { siswa: ['deleteMasterSiswa', 'siswa'], rombel: ['deleteMasterRombel', 'rombel'], mapel: ['deleteMasterMapel', 'mata pelajaran'], akun: ['deleteMasterUser', 'akun'] };
+  const ok = await confirmBox(`Hapus ${map[t][1]}?`, t === 'mapel' ? 'Mata pelajaran dihapus dari daftar. Nilai yang sudah tersimpan tidak ikut dihapus, tetapi tidak akan tampil lagi di leger.' : 'Tindakan ini tidak dapat dibatalkan.', 'Hapus', true);
+  if (!ok) return;
+  const d = await safe(async () => { const r = await api(map[t][0], { id }); await loadInit(); return r; });
+  if (d) { S.dash = null; S.leger = null; toast(d.message || 'Dihapus.'); viewMaster(); }
+}
+
+/* ====================== FITUR LAIN: cari siswa, pengingat, sandi ====================== */
+function cariSiswa() {
+  openModal(`<h3>Cari siswa</h3><p class="muted" style="font-size:13px">Ketik nama atau NISN, lalu pilih untuk membuka rapornya.</p><div class="iw" style="margin-top:12px"><span class="ms">search</span><input class="inp" id="cs" placeholder="Nama atau NISN…" autocomplete="off"></div><div class="res" id="csr"></div><div class="mact"><button class="btn btn-g" data-m="0">Tutup</button></div>`);
+  $('#modal').onclick = e => { if (e.target.id === 'modal' || e.target.closest('[data-m]')) { closeModal(); $('#modal').onclick = null; } const b = e.target.closest('[data-sid]'); if (b) { closeModal(); $('#modal').onclick = null; bukaRapor(b.dataset.sid); } };
+  $('#cs').oninput = ev => { const q = norm(ev.target.value); const r = q.length < 2 ? [] : S.siswa.filter(s => norm(s.Nama_Siswa).includes(q) || norm(s.NIS_NISN).includes(q)).slice(0, 12); $('#csr').innerHTML = r.map(s => `<button data-sid="${esc(s.ID_Siswa)}"><span><b>${esc(s.Nama_Siswa)}</b><br><small class="muted">NISN ${esc(s.NIS_NISN || '-')}</small></span><span class="chip ok">${esc(s.Nama_Rombel)}</span></button>`).join('') || (q.length >= 2 ? '<div class="empty">Tidak ditemukan</div>' : ''); };
+}
+async function bukaRapor(id) {
+  const s = S.siswa.find(x => x.ID_Siswa === id); if (!s) return;
+  if (!(await guard())) return;
+  const sis = S.siswa.filter(x => norm(x.Nama_Rombel) === norm(s.Nama_Rombel));
+  S.rapor = { rombel: s.Nama_Rombel, idx: sis.findIndex(x => x.ID_Siswa === id) }; show('rapor'); await loadRapor();
+}
+function bell() {
+  const p = $('#bpop'); if (!p.hidden) { p.hidden = true; return; }
+  $('#mpop').hidden = true;
+  const list = []; if (S.dash) S.dash.items.forEach(r => r.mapel.forEach(m => { if (m.level !== 'lengkap') list.push({ r: r.rombel, m: m.nama, p: m.percent }); }));
+  list.sort((a, b) => a.p - b.p);
+  p.innerHTML = `<div class="hd">Pengingat pengisian nilai</div>` + (list.length ? list.slice(0, 6).map(x => `<button data-act="isi" data-r="${esc(x.r)}" data-m="${esc(x.m)}"><span class="ms">edit_note</span><span><b>${esc(x.m)}</b><br><small class="muted">${esc(x.r)} · ${x.p}% terisi</small></span></button>`).join('') + (list.length > 6 ? `<div class="hd">dan ${list.length - 6} lainnya di Dashboard</div>` : '') : `<div class="hd" style="color:var(--primary)">Semua nilai sudah lengkap.</div>`);
+  p.hidden = false;
+}
+function gantiSandi() {
+  closePops();
+  openModal(`<h3>Ubah kata sandi</h3><div class="fm" style="margin-top:14px">${fld('pl', 'Kata sandi lama', '<input class="inp" id="pl" type="password" autocomplete="current-password">')}${fld('pb', 'Kata sandi baru', '<input class="inp" id="pb" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter">')}</div><div class="mact"><button class="btn btn-g" data-m="0">Batal</button><button class="btn btn-p" data-m="1" id="pok">Simpan</button></div>`);
+  $('#modal').onclick = async e => {
+    if (e.target.id === 'modal' || e.target.dataset.m === '0') { closeModal(); $('#modal').onclick = null; return; }
+    if (e.target.closest('#pok')) { const b = $('#pok'); busy(b, true, 'Menyimpan…'); const d = await safe(() => api('changePassword', { passwordLama: $('#pl').value, passwordBaru: $('#pb').value })); busy(b, false); if (d) { closeModal(); $('#modal').onclick = null; toast('Kata sandi berhasil diubah.'); } }
+  };
+}
+function aturBatas() {
+  openModal(`<h3>Batas input nilai</h3><p class="muted" style="font-size:13px">Tanggal terakhir guru mengisi nilai pada periode ini. Kosongkan untuk menghapus.</p><div style="margin-top:14px"><input class="inp" type="date" id="bt" value="${esc(S.settings.BATAS_INPUT || '')}"></div><div class="mact"><button class="btn btn-g" data-m="0">Batal</button><button class="btn btn-p" id="bok">Simpan</button></div>`);
+  $('#modal').onclick = async e => {
+    if (e.target.id === 'modal' || e.target.dataset.m === '0') { closeModal(); $('#modal').onclick = null; return; }
+    if (e.target.closest('#bok')) { const b = $('#bok'); busy(b, true, 'Menyimpan…'); const d = await safe(() => api('saveSettings', { data: { BATAS_INPUT: $('#bt').value } })); busy(b, false); if (d) { S.settings = d.settings; closeModal(); $('#modal').onclick = null; toast('Batas input disimpan.'); drawDash(); } }
+  };
+}
+
+/* ====================== EVENT ====================== */
+const ACT = {
+  go: el => go(el.dataset.v),
+  eye: el => { const i = el.parentElement.querySelector('input'); const s = i.type === 'password'; i.type = s ? 'text' : 'password'; el.querySelector('.ms').textContent = s ? 'visibility_off' : 'visibility'; },
+  logout: async () => { if (await guard()) doLogout(); },
+  menu: () => { const p = $('#mpop'); $('#bpop').hidden = true; p.hidden = !p.hidden; },
+  bell, search: cariSiswa, pass: gantiSandi, batas: aturBatas,
+  refresh: async () => { closePops(); if (!(await guard())) return; S.dash = S.nilai = S.wali = S.leger = S.rapor = null; await safe(loadInit); show(S.view, true); toast('Data dimuat ulang.'); },
+  all: () => { S.dashAll = !S.dashAll; drawDash(); },
+  open: el => { S.dashOpen = S.dashOpen === el.dataset.r ? null : el.dataset.r; drawDash(); },
+  isi: async el => { closePops(); if (S.user.Role === 'Kepsek') { go('leger'); return; } if (!(await guard())) return; S.nilai = null; show('input'); $('#fR').value = el.dataset.r; $('#fR').dispatchEvent(new Event('change', { bubbles: true })); $('#fM').value = el.dataset.m; loadNilai(el.dataset.r, el.dataset.m); },
+  loadNilai: () => loadNilai(), saveNilai: el => saveNilai(el), autoDesc, loadWali, saveWali: el => saveWali(el),
+  lf: el => { S.legerUI.f = el.dataset.f; S.legerUI.page = 1; $$('#lF .fc').forEach(b => b.classList.toggle('on', b === el)); if (S.leger) drawLeger(); },
+  sort: el => { const k = el.dataset.k, s = S.legerUI.sort; S.legerUI.sort = s && s.k === k ? { k, d: -s.d } : { k, d: k === 'nama' ? 1 : -1 }; drawLeger(); },
+  pg: el => { S.legerUI.page = Number(el.dataset.p); drawLeger(); },
+  xls: exportXls, lpdf: printLeger,
+  rapor: loadRapor, rnav: el => { S.rapor.idx += Number(el.dataset.d); const sel = $('#rS'); if (sel) sel.value = S.rapor.idx; drawRapor(); },
+  rpdf: el => rpdf(false, el), rpdfAll: el => rpdf(true, el),
+  saveSet: async el => { busy(el, true, 'Menyimpan…'); const t = ($('#rT').value.split(',')[0] || '').trim(); const d = await safe(() => api('saveSettings', { data: { KEPSEK_NAMA: $('#rK').value, KEPSEK_NIP: $('#rN').value, TEMPAT_RAPOR: t } })); busy(el, false); if (d) { S.settings = d.settings; toast('Pengaturan rapor disimpan.'); } },
+  mtab: async el => { if (!(await guard())) return; S.master.tab = el.dataset.t; viewMaster(); },
+  msave: el => masterSave(el), mcancel: () => { S.master.edit[S.master.tab] = null; viewMaster(); },
+  medit: el => { const t = el.dataset.t, id = el.dataset.id, key = { siswa: ['siswa', 'ID_Siswa'], rombel: ['rombel', 'ID_Rombel'], mapel: ['mapel', 'ID_Mapel'], akun: ['users', 'ID_User'] }[t]; S.master.edit[t] = Object.assign({}, S[key[0]].find(x => String(x[key[1]]) === id)); viewMaster(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+  mdel: el => masterDel(el.dataset.t, el.dataset.id)
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (el && ACT[el.dataset.act]) { ACT[el.dataset.act](el, e); return; }
+  if (!e.target.closest('.rel')) closePops();
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.in) onNilaiInput(t);
+  else if (t.dataset.w) { const r = S.wali.rows[+t.dataset.i]; const f = t.dataset.w; r[f] = f === 'Catatan_Wali' ? t.value : Math.max(0, Number(t.value) || 0); r._d = true; S.dirty = true; }
+  else if (t.dataset.pr) { S.rapor = S.rapor || {}; S.rapor[t.dataset.pr] = t.value; if (S.rapor.data) { const x = S.rapor.data.siswa[S.rapor.idx]; $('#paper').innerHTML = paperHTML(x, S.rapor); fitPaper(); } }
+  else if (t.id === 'lQ') { S.legerUI.q = t.value; S.legerUI.page = 1; if (S.leger) { clearTimeout(S._lt); S._lt = setTimeout(drawLeger, 150); } }
+  else if (t.id === 'mq') { S.master.qs = t.value; const q = norm(t.value); $('#msBody').innerHTML = siswaRows(S.siswa.filter(s => !q || norm(s.Nama_Siswa).includes(q) || norm(s.NIS_NISN).includes(q) || norm(s.Nama_Rombel).includes(q))); }
+  else if (t.id === 'mqa') { S.master.qa = t.value; const q = norm(t.value); $('#maBody').innerHTML = akunRows(S.users.filter(u => !q || norm(u.Nama_Lengkap).includes(q) || norm(u.NIP).includes(q) || norm(u.Username).includes(q))); }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.in && t.dataset.in !== 'desc') { const v = t.value.trim(); if (v !== '') { const x = Math.min(100, Math.max(0, Number(v) || 0)); t.value = x; t.classList.remove('bad'); onNilaiInput(t); } }
+  if (t.dataset.chg === 'inR') { $('#fM').innerHTML = mapelOpt(t.value, ''); }
+  if (t.dataset.chg === 'lgR') loadLeger(t.value);
+  if (t.dataset.chg === 'rpR') { if (S.rapor) { S.rapor.rombel = t.value; S.rapor.idx = 0; S.rapor.data = null; } else S.rapor = { rombel: t.value, idx: 0 }; viewRapor(); }
+  if (t.dataset.chg === 'mff') { S.master.ff = t.value; mMapel(); }
+  if (t.id === 'selT' || t.id === 'selS') onPeriode();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (!$('#modal').hidden) { closeModal(); $('#modal').onclick = null; } closePops(); }
+  const t = e.target;
+  if (e.key === 'Enter' && t.classList && t.classList.contains('nin')) { e.preventDefault(); const same = $$(`.nin[data-in="${t.dataset.in}"],.nin[data-w="${t.dataset.w}"]`); const n = same[same.indexOf(t) + 1]; if (n) { n.focus(); n.select(); } }
+});
+window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('resize', () => { clearTimeout(S._rs); S._rs = setTimeout(fitPaper, 120); });
+$('#lform').addEventListener('submit', doLogin);
+
+/* ====================== MULAI ====================== */
+(function boot() {
+  const t = store.get('erekap_t'); let u = null; try { u = JSON.parse(store.get('erekap_u')); } catch (e) {}
+  if (t && u && u.Role) { S.token = t; S.user = u; startApp(); } else { $('#login').hidden = false; }
+})();
+</script>
+</body>
+</html>
