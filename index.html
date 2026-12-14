@@ -385,7 +385,22 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
   #app,#login,#toasts,#modal,#topbar{display:none!important}
   #printArea{display:block!important}
   @page{size:A4 landscape;margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.pr-rapor #printArea{display:none!important}
+  body.pr-rapor #printRapor{display:block!important}
+  #printRapor .paper{width:auto;padding:0;box-shadow:none;border-radius:0;font-size:11px;line-height:1.4;break-after:page;page-break-after:always}
+  #printRapor .paper:last-child{break-after:auto;page-break-after:auto}
+  #printRapor tr,#printRapor .ttd,#printRapor .box,#printRapor .idb,#printRapor .ab{break-inside:avoid;page-break-inside:avoid}
+  #printRapor h4,#printRapor tr.kgr{break-after:avoid;page-break-after:avoid}
+  #printRapor thead{display:table-header-group}
+  #printRapor h4{margin:11px 0 5px}
+  #printRapor .tp td,#printRapor .tp th{padding:5px 7px}
+  #printRapor .ttd{margin-top:14px}
+  #printRapor .ttd .sp{height:46px}
+  #printRapor .kop{margin-bottom:10px;padding-bottom:8px}
+  #printRapor .box{min-height:34px}
 }
+#printRapor{display:none}
 #printArea{display:none;color:#000;font-size:11px}
 #printArea table{width:100%;border-collapse:collapse}
 #printArea th,#printArea td{border:1px solid #444;padding:4px 6px;text-align:center}
@@ -1029,7 +1044,7 @@ function paperHTML(x, R) {
 function drawRapor() {
   const R = S.rapor, x = R.data.siswa.filter(y => true)[R.idx]; const total = R.data.siswa.length;
   if (!x) { $('#rBox').innerHTML = `<div class="card empty" style="margin-top:16px">${ic('info')}<b>Siswa tidak ditemukan</b></div>`; return; }
-  $('#rBox').innerHTML = `<div class="nv"><button class="btn btn-g sm" data-act="rnav" data-d="-1" ${R.idx <= 0 ? 'disabled' : ''}>${ic('chevron_left')}Sebelumnya</button><button class="btn btn-g sm" data-act="rnav" data-d="1" ${R.idx >= total - 1 ? 'disabled' : ''}>Berikutnya${ic('chevron_right')}</button><span class="hint">Siswa ${R.idx + 1} dari ${total}</span><span class="sp"></span>
+  $('#rBox').innerHTML = `<div class="nv"><button class="btn btn-g sm" data-act="rnav" data-d="-1" ${R.idx <= 0 ? 'disabled' : ''}>${ic('chevron_left')}Sebelumnya</button><button class="btn btn-g sm" data-act="rnav" data-d="1" ${R.idx >= total - 1 ? 'disabled' : ''}>Berikutnya${ic('chevron_right')}</button><span class="hint">Siswa ${R.idx + 1} dari ${total}</span><span class="sp"></span><label class="hint" for="rKz" style="display:flex;align-items:center;gap:6px">Kertas<select class="sel" id="rKz" data-chg="rkz" style="width:auto;height:36px">${Object.entries(KERTAS).map(([k, v]) => `<option value="${k}" ${(R.kertas || 'A4') === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>
     <button class="btn btn-g sm" data-act="rpdfAll">${ic('download')}Semua Siswa (PDF)</button><button class="btn btn-p sm" data-act="rpdf">${ic('download')}Unduh PDF Rapor</button></div>
     <div class="paperwrap" id="pw"><div class="paperfit" id="pf"><div class="paper" id="paper">${paperHTML(x, R)}</div></div></div>`;
   fitPaper();
@@ -1040,19 +1055,23 @@ function fitPaper() {
   pf.style.transform = `scale(${sc})`; pf.style.width = '794px';
   pw.style.height = (pf.offsetHeight * sc) + 'px'; pw.style.justifyContent = sc < 1 ? 'flex-start' : 'center';
 }
-async function rpdf(all, btn) {
-  const R = S.rapor; busy(btn, true, 'Menyiapkan PDF…');
-  await safe(async () => {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
-    const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff';
-    const list = all ? R.data.siswa : [R.data.siswa[R.idx]];
-    host.innerHTML = list.map((x, i) => `<div class="paper" style="box-shadow:none;border-radius:0;${i < list.length - 1 ? 'page-break-after:always;' : ''}">${paperHTML(x, R)}</div>`).join('');
-    document.body.appendChild(host);
-    const nm = all ? `Rapor_${R.rombel}` : `Rapor_${list[0].Nama_Siswa}_${R.rombel}`;
-    try { await html2pdf().set({ margin: [8, 0, 8, 0], filename: nm.replace(/[^\w-]+/g, '_') + '.pdf', image: { type: 'jpeg', quality: .92 }, html2canvas: { scale: all ? 1.5 : 2, useCORS: true, logging: false, windowWidth: 794 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: 'tr' } }).from(host).save(); toast('PDF rapor berhasil dibuat.'); }
-    finally { host.remove(); }
-  });
-  busy(btn, false);
+const KERTAS = { A4: ['A4', '210mm 297mm'], F4: ['F4 / Folio', '215mm 330mm'] };
+function setPageCss(css) { let st = $('#pageStyle'); if (!st) { st = document.createElement('style'); st.id = 'pageStyle'; document.head.appendChild(st); } st.textContent = css; }
+/** Cetak / simpan rapor sebagai PDF lewat mesin cetak browser: teks tajam, otomatis lanjut ke lembar berikutnya bila tidak muat. */
+function rpdf(all, btn) {
+  const R = S.rapor; if (!R || !R.data) return;
+  const kz = (KERTAS[R.kertas || 'A4'] || KERTAS.A4)[1];
+  const list = all ? R.data.siswa : [R.data.siswa[R.idx]];
+  let host = $('#printRapor'); if (!host) { host = document.createElement('div'); host.id = 'printRapor'; document.body.appendChild(host); }
+  host.innerHTML = list.map(x => `<div class="paper pp">${paperHTML(x, R)}</div>`).join('');
+  setPageCss(`@page{size:${kz};margin:10mm 12mm 12mm}`);
+  const judul = document.title, nm = all ? `Rapor_${R.rombel}` : `Rapor_${list[0].Nama_Siswa}_${R.rombel}`;
+  document.title = nm.replace(/[^\w-]+/g, '_');
+  document.body.classList.add('pr-rapor');
+  const selesai = () => { document.body.classList.remove('pr-rapor'); host.innerHTML = ''; document.title = judul; setPageCss('@page{size:A4 landscape;margin:12mm}'); window.removeEventListener('afterprint', selesai); };
+  window.addEventListener('afterprint', selesai);
+  toast('Pada jendela cetak, pilih "Simpan sebagai PDF" sebagai printer.');
+  setTimeout(() => window.print(), 350);
 }
 
 /* ====================== MASTER DATA ====================== */
@@ -1224,6 +1243,7 @@ document.addEventListener('change', async e => {
   if (t.dataset.chg === 'inR') { $('#fM').innerHTML = mapelOpt(t.value, ''); }
   if (t.dataset.chg === 'lgR') loadLeger(t.value);
   if (t.dataset.chg === 'rpR') { if (S.rapor) { S.rapor.rombel = t.value; S.rapor.idx = 0; S.rapor.data = null; } else S.rapor = { rombel: t.value, idx: 0 }; viewRapor(); }
+  if (t.dataset.chg === 'rkz') { if (S.rapor) S.rapor.kertas = t.value; }
   if (t.dataset.chg === 'mff') { S.master.ff = t.value; mMapel(); }
   if (t.dataset.chg === 'mfk') { S.master.fk = t.value; mMapel(); }
   if (t.dataset.chg === 'mkel') {
