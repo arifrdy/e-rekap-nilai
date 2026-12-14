@@ -297,8 +297,9 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
 .kelwarn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#fff4cc;color:#6b4a00;font-size:13px;margin-bottom:12px}
 .paper .ab{width:44%}.paper .ab td{padding:6px 10px;border:1px solid #c9dcda}.paper .ab td:last-child{text-align:right}
 .paper .box{border:1px solid #c9dcda;border-radius:6px;padding:10px 12px;min-height:44px}
-.paper .ttd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px;font-size:12px}
-.paper .ttd .sp{height:62px}
+.paper .ttd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:26px;font-size:12px;align-items:start}
+.paper .ttd>div{min-width:0;overflow-wrap:anywhere}
+.paper .ttd .sp{height:78px}
 .paper .ttd u{font-weight:700}
 .nv{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 .nv .sp{flex:1}
@@ -403,8 +404,8 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
   #printRapor .tp td,#printRapor .tp th{padding:5px 7px;font-size:11pt}
   #printRapor .kop small,#printRapor .idb span,#printRapor .ab td,#printRapor .ttd{font-size:11pt}
   #printRapor .kop b{font-size:14pt}
-  #printRapor .ttd{margin-top:14px}
-  #printRapor .ttd .sp{height:46px}
+  #printRapor .ttd{margin-top:18px;gap:28px}
+  #printRapor .ttd .sp{height:78px}
   #printRapor .kop{margin-bottom:10px;padding-bottom:8px}
   #printRapor .box{min-height:34px}
 }
@@ -1155,11 +1156,15 @@ async function buatPdfRapor(list, R, kertas) {
     const cat = wrap(x.catatan || '-', false, FS, CW - 20), ch = Math.max(36, cat.length * LH + 14);
     ensure(LH + 5 + ch + 10); heading('III. Catatan Wali Kelas'); rect(M, y, CW, ch, null, 1); lines(M + 10, y + 7, cat, false, FS); y += ch + 8;
     ensure(LH + 5 + 38 + 10); heading('IV. Tanggapan Orang Tua/Wali'); rect(M, y, CW, 38, null, 1); y += 38 + 12;
-    // tanda tangan
-    ensure(LH * 3 + 50); const col = CW / 3, sy = y;
-    text(M, sy, 'Mengetahui,', false, FS); text(M, sy + LH, 'Orang Tua/Wali', false, FS); hline(M, sy + LH + 46, 130, .8);
-    text(M + col, sy + LH, 'Wali Kelas', false, FS); const wk = info.Nama_Wali_Kelas || '..........................'; text(M + col, sy + LH + 46, wk, true, FS); hline(M + col, sy + LH + 46 + 13, Math.min(col - 10, meas(clean(wk), true, FS) / 1.02), .8);
-    text(M + 2 * col, sy, R.tgl || '', false, FS); text(M + 2 * col, sy + LH, 'Kepala Sekolah', false, FS); const kp = R.kep || '..........................'; text(M + 2 * col, sy + LH + 46, kp, true, FS); hline(M + 2 * col, sy + LH + 46 + 13, Math.min(col - 10, meas(clean(kp), true, FS) / 1.02), .8); if (R.nip) text(M + 2 * col, sy + LH + 46 + LH + 1, 'NIP. ' + R.nip, false, FS);
+    // tanda tangan: tiga kolom sama lebar, jarak tanda tangan lega, tidak saling tumpang tindih
+    const col = CW / 3, cwid = col - 24, tg = wrap(R.tgl || '', false, FS, cwid), nT = Math.max(2, tg.length + 1);
+    const wk = wrap(info.Nama_Wali_Kelas || '..........................', true, FS, cwid), kp = wrap(R.kep || '..........................', true, FS, cwid);
+    const nip = R.nip ? wrap('NIP. ' + R.nip, false, FS, cwid) : [], SP = 58;
+    ensure(nT * LH + LH + SP + Math.max(wk.length, kp.length + nip.length) * LH + 6);
+    const sy = y, ry = sy + (nT - 1) * LH, ny = ry + LH + SP;
+    lines(M, sy + (nT - 2) * LH, ['Mengetahui,', 'Orang Tua/Wali'], false, FS); hline(M, ny + 12, cwid, .8);
+    text(M + col, ry, 'Wali Kelas', false, FS); lines(M + col, ny, wk, true, FS); hline(M + col, ny + wk.length * LH - 2, Math.min(cwid, Math.max(...wk.map(l => meas(l, true, FS))) / 1.02), .8);
+    lines(M + 2 * col, sy + (nT - 1 - tg.length) * LH, tg, false, FS); text(M + 2 * col, ry, 'Kepala Sekolah', false, FS); lines(M + 2 * col, ny, kp, true, FS); hline(M + 2 * col, ny + kp.length * LH - 2, Math.min(cwid, Math.max(...kp.map(l => meas(l, true, FS))) / 1.02), .8); lines(M + 2 * col, ny + kp.length * LH + 1, nip, false, FS);
   });
   // rakit berkas PDF (string biner)
   const objs = []; const add = t => { objs.push(t); return objs.length; };
